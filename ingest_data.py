@@ -1,198 +1,210 @@
-import requests
-from bs4 import BeautifulSoup
-import re
-import time
+"""味方データ収集（新サイト構造対応版）
+
+データ元: https://battlecats-db.com/unit/list/all.html
+  このページには全キャラ・全形態のステータスがJSONとして埋め込まれているため、
+  1回取得するだけで全データが揃います（個別ページの巡回は不要）。
+出力  : nyanko_encyclopedia.json（従来と同じ形式。ally.py は無改造で動きます）
+
+使い方:
+    python ingest_data.py            # 取得して保存（既存JSONは .bak に退避）
+    python ingest_data.py --verify   # 保存せず、既存JSONとの差分だけ確認
+    python ingest_data.py --dump     # 取得したHTMLを debug_unit_list.html に保存
+"""
+import argparse
 import json
-import copy
+import os
+import re
+import shutil
+import sys
 
-MAX_UNITS = 1200
-JSON_FILE = 'nyanko_encyclopedia.json'
+from scrape_common import (
+    fetch_html, extract_json_script, to_str_num, calc_dps, convert_traits,
+)
 
-def parse_v(node):
-    if not node: return "---"
-    temp_node = copy.copy(node)
-    # 非表示設定（hideクラス）の数値を削除して、現在のレベルの数値のみ抽出
-    for hidden in temp_node.find_all(True, class_=re.compile(r"hide")):
-        hidden.decompose()
-    text = temp_node.get_text(strip=True)
-    # 数値（カンマ含む）を抽出
-    match = re.search(r'[\d,]+', text)
-    return match.group(0).replace(',', '') if match else "---"
+BASE = "https://battlecats-db.com"
+LIST_URL = BASE + "/unit/list/all.html"
+MARKER = "data-list-status-data"
+JSON_FILE = "nyanko_encyclopedia.json"
 
-def get_form_data(elements):
-    data = {
-        "hp": "---", "atk": "---", "dps": "---", 
-        "range": "---", "speed": "---", "cost": "---", 
-        "recharge": "---", "target": "---", 
-        "atk_freq": "---", "atk_start": "---",
-        "abilities": []
+
+def build_form(stats, sidx, cidx):
+    """JSONの1形態分(stats)を、旧データと同じ形式のdictにする。"""
+    hp = stats[sidx["hp"]]
+    atk = stats[sidx["attack"]]
+    freq = stats[sidx["frequency"]]
+
+    # 再生産F: 新JSONには「素の再生産値」(calculation.production)が入っている。
+    # 旧サイトの表示値は max(2×素の値 + 10 − 264, 60)（研究・最大強化後のF）で一致を確認済み。
+    calc = stats[sidx["calculation"]]
+    prod = None
+    if isinstance(calc, list) and len(calc) > cidx.get("production", 10**6):
+        prod = calc[cidx["production"]]
+    if isinstance(prod, (int, float)) and not isinstance(prod, bool):
+        recharge = str(max(int(2 * prod + 10 - 264), 60))
+    else:
+        recharge = to_str_num(stats[sidx["production"]])
+
+    abilities, resist = convert_traits(stats[sidx["traits"]], enemy=False)
+    return {
+        "hp": to_str_num(hp), "atk": to_str_num(atk),
+        "dps": calc_dps(atk, freq, stats[sidx["dps"]]),
+        "range": to_str_num(stats[sidx["range"]]),
+        "speed": to_str_num(stats[sidx["speed"]]),
+        "cost": to_str_num(stats[sidx["cost"]]),
+        "recharge": recharge,
+        "target": stats[sidx["area"]] if stats[sidx["area"]] in ("単体", "範囲") else "---",
+        "atk_freq": to_str_num(freq),
+        "atk_start": to_str_num(stats[sidx["start"]]),
+        "kb": to_str_num(stats[sidx["kb"]]),
+        "abilities": abilities,
+        "resist": resist,
     }
-    
-    if not elements: return None
-
-    all_tds = []
-    for el in elements:
-        if el.name == "td":
-            if el.has_attr('class') and 'kai' in el['class']: continue
-            all_tds.append(el)
-        elif hasattr(el, "find_all"):
-            for sub_td in el.find_all("td"):
-                if sub_td.has_attr('class') and 'kai' in sub_td['class']: continue
-                all_tds.append(sub_td)
-
-    for i, td in enumerate(all_tds):
-        txt = td.get_text(strip=True)
-        if i + 1 >= len(all_tds): break
-        nxt = all_tds[i+1]
-        
-        # 項目名の判定（コストの判定を強化）
-        if txt == "体力": data["hp"] = parse_v(nxt)
-        elif txt == "攻撃力": data["atk"] = parse_v(nxt)
-        elif "DPS" in txt: data["dps"] = parse_v(nxt)
-        elif txt == "射程": data["range"] = parse_v(nxt)
-        elif txt == "速度": data["speed"] = parse_v(nxt)
-        elif "コスト" in txt: # 「コスト(1章)」などに対応
-            val = parse_v(nxt)
-            if val != "---": data["cost"] = val
-        elif "再生産" in txt: data["recharge"] = parse_v(nxt)
-        elif "攻撃発生" in txt: data["atk_start"] = parse_v(nxt)
-        elif "攻撃頻度" in txt: data["atk_freq"] = parse_v(nxt)
-        
-        if "単体" in txt or "範囲" in txt:
-            data["target"] = "単体" if "単体" in txt else "範囲"
-
-    # 体力すら取れない場合は、その形態データ自体が無効と判断
-    if data["hp"] == "---": return None
-
-    # 特性抽出
-    for el in elements:
-        if el.name == "td":
-            if el.has_attr('class') and 'kai' in el['class']: continue
-            if "にゃんコンボ" in el.get_text(): continue
-            if not el.find("img", class_="icon_s"): continue
-
-            temp_td = copy.copy(el)
-            for hidden in temp_td.find_all(True, class_=re.compile(r"hide")):
-                hidden.decompose()
-            
-            current_chunk = ""
-            for child in temp_td.children:
-                if child.name == "img" and child.has_attr('class') and 'icon_s' in child['class']:
-                    if current_chunk.strip():
-                        clean_text = current_chunk.replace("▼", "").replace("▲", "").strip()
-                        if clean_text: data["abilities"].append(clean_text)
-                    current_chunk = ""
-                elif isinstance(child, str):
-                    current_chunk += child
-                elif hasattr(child, 'get_text'):
-                    current_chunk += child.get_text(strip=False)
-            
-            if current_chunk.strip():
-                clean_text = current_chunk.replace("▼", "").replace("▲", "").strip()
-                if clean_text: data["abilities"].append(clean_text)
-
-    unique_abilities = []
-    for ab in data["abilities"]:
-        if ab not in unique_abilities:
-            unique_abilities.append(ab)
-    data["abilities"] = unique_abilities
-    
-    return data
-
-# レアリティの表記（長い名称から先に判定：「激レア」等が「レア」の部分一致にならないように）
-RARITY_LABELS = ["伝説レア", "超激レア", "激レア", "レア", "EX", "基本"]
 
 
-def get_rarity(soup, content_area):
-    """ページ内テキストからレアリティ表記を探すベストエフォート実装。
-    サイト構造の変更や取得失敗時は None を返す（呼び出し側で "不明" 等の扱いにする）。"""
-    text_area = content_area if content_area else soup
-    full_text = text_area.get_text()
-    for label in RARITY_LABELS:
-        if label in full_text:
-            return label
-    return None
+def build_units(data):
+    schema = data["schema"]
+    idx = {n: i for i, n in enumerate(schema[0])}
+    sidx = {n: i for i, n in enumerate(schema[1])}
+    cidx = {n: i for i, n in enumerate(schema[2])}
+
+    need = ["hp", "attack", "frequency", "range", "speed", "cost", "production", "area", "start", "kb", "traits", "dps", "calculation"]
+    missing = [k for k in need if k not in sidx]
+    if missing:
+        raise RuntimeError(f"JSONの列定義が想定と違います（見つからない列: {missing}）。schema={schema[1]}")
+
+    units, skipped = {}, 0
+    for row in data["rows"]:
+        stats = row[idx["stats"]]
+        if not isinstance(stats, list) or len(stats) <= max(sidx.values()):
+            skipped += 1
+            continue
+        hp = stats[sidx["hp"]]
+        if isinstance(hp, bool) or not isinstance(hp, (int, float)) or hp <= 0:
+            skipped += 1  # 精霊など、ステータスを持たない行
+            continue
+        uid, form_no = row[idx["id"]], int(row[idx["form"]])
+        u = units.setdefault(uid, {"names": {}, "forms": {}, "rarity": row[idx["rarity"]], "collab": False})
+        u["names"][form_no] = row[idx["name"]]
+        u["forms"][form_no] = build_form(stats, sidx, cidx)
+        u["collab"] = u["collab"] or bool(row[idx["collab"]])
+    return units, skipped
 
 
-def scrape_unit_detail(url):
-    headers = {"User-Agent": "Mozilla/5.0"}
-    try:
-        res = requests.get(url, headers=headers, timeout=10)
-        res.encoding = res.apparent_encoding
-        soup = BeautifulSoup(res.text, "html.parser")
-        
-        name_tag = soup.find("title")
-        if not name_tag or "404" in name_tag.text: return None
-        
-        full_name = name_tag.text.split("|")[0].replace("味方詳細", "").strip()
+def to_json_list(units):
+    out = []
+    for uid in sorted(units):
+        u = units[uid]
+        no = int(uid) + 1  # 新サイトの 0000 が 旧サイトの No.001
+        names = [u["names"][k] for k in sorted(u["names"])]
+        forms = {k: u["forms"].get(k) for k in (1, 2, 3, 4)}
+        out.append({
+            "name": f"にゃんこ大戦争DB  No.{no:03d} " + " ".join(names),
+            "is_valid": True,
+            "is_collabo": u["collab"],
+            "rarity": u["rarity"],
+            "form1": forms[1], "form2": forms[2], "form3": forms[3], "form4": forms[4],
+            "url": f"{BASE}/unit/{uid}.html",
+        })
+    return out
 
-        # コラボ判定（contents内限定）
-        is_collabo = False
-        content_area = soup.find("div", id="contents")
-        if content_area and content_area.find("a", href=re.compile(r"collabo\.html")):
-            is_collabo = True
 
-        rarity = get_rarity(soup, content_area)
-        
-        form_ranges = {"-1": [], "-2": [], "-3": [], "-4": []}
-        current_key = None
-        target_area = content_area if content_area else soup
-        for el in target_area.descendants:
-            if isinstance(el, str) and "No." in el and "-" in el:
-                if "-1" in el: current_key = "-1"
-                elif "-2" in el: current_key = "-2"
-                elif "-3" in el: current_key = "-3"
-                elif "-4" in el: current_key = "-4"
-            if current_key and el.name:
-                form_ranges[current_key].append(el)
-        
-        f1 = get_form_data(form_ranges["-1"])
-        if not f1:
-            return {"name": full_name, "is_valid": False}
+# ---------------------------------------------------------------- 検証
+def old_index():
+    if not os.path.exists(JSON_FILE):
+        return {}
+    with open(JSON_FILE, "r", encoding="utf-8") as f:
+        old = json.load(f)
+    res = {}
+    for u in old:
+        m = re.search(r"No\.(\d+)", u.get("name", ""))
+        if m:
+            res[int(m.group(1))] = u
+    return res
 
-        return {
-            "name": full_name, "is_valid": True, "is_collabo": is_collabo,
-            "rarity": rarity,
-            "form1": f1, "form2": get_form_data(form_ranges["-2"]),
-            "form3": get_form_data(form_ranges["-3"]), "form4": get_form_data(form_ranges["-4"]),
-            "url": url
-        }
-    except Exception as e:
-        print(f"Error scraping {url}: {e}")
-        return None
+
+def compare_with_old(new_list, old):
+    if not old:
+        print("（旧JSONが無いため比較をスキップ）")
+        return
+    keys = ["hp", "atk", "dps", "range", "speed", "cost", "recharge", "target", "atk_freq", "atk_start"]
+    bad = {k: 0 for k in keys}
+    ab_diff = 0
+    n_forms = n_units = 0
+    samples = []
+    for u in new_list:
+        no = int(re.search(r"No\.(\d+)", u["name"]).group(1))
+        o = old.get(no)
+        if not o:
+            continue
+        n_units += 1
+        for fk in ("form1", "form2", "form3", "form4"):
+            a, b = u.get(fk), o.get(fk)
+            if not a or not b:
+                continue
+            n_forms += 1
+            for k in keys:
+                va, vb = str(a.get(k)), str(b.get(k))
+                if va != vb:
+                    if k == "dps" and va.isdigit() and vb.isdigit() and abs(int(va) - int(vb)) <= 1:
+                        continue  # 四捨五入の±1は許容
+                    bad[k] += 1
+                    if len(samples) < 12:
+                        samples.append(f"No.{no:03d} {fk} {k}: 旧{vb} → 新{va}")
+            if bool(a["abilities"]) != bool(b["abilities"]):
+                ab_diff += 1
+    print(f"旧データと比較: {n_units}キャラ / {n_forms}形態")
+    print("項目ごとの不一致数:", {k: v for k, v in bad.items() if v} or "なし")
+    print(f"特性の有無が異なる形態: {ab_diff}")
+    for s in samples:
+        print("  ", s)
+
+
+def sanity(new_list):
+    forms = [f for u in new_list for f in (u["form1"], u["form2"], u["form3"], u["form4"]) if f]
+    miss = {k: sum(1 for f in forms if f[k] == "---") for k in ("hp", "atk", "dps", "range", "speed", "cost", "recharge", "target")}
+    with_ab = sum(1 for f in forms if f["abilities"])
+    rar = sum(1 for u in new_list if u["rarity"])
+    collabo = sum(1 for u in new_list if u["is_collabo"])
+    print(f"キャラ数 {len(new_list)} / 形態数 {len(forms)} / レアリティあり {rar} / コラボ {collabo} / 特性あり形態 {with_ab}")
+    print("未取得(---)の件数:", {k: v for k, v in miss.items() if v} or "なし")
+    return len(new_list), len(forms), miss
+
 
 def main():
-    print("データ収集開始（コスト取得強化版）...")
-    list_url = "https://battlecats-db.com/unit/status_r_all.html"
-    res = requests.get(list_url)
-    res.encoding = res.apparent_encoding
-    soup = BeautifulSoup(res.text, "html.parser")
-    
-    links = []
-    for a in soup.find_all("a", href=True):
-        if re.search(r's?\d+\.html$', a['href']):
-            full_url = "https://battlecats-db.com/unit/" + a['href'].split("/")[-1]
-            if full_url not in links: links.append(full_url)
-    
-    unique_links = list(dict.fromkeys(links))
-    all_units = []
-    
-    for i, url in enumerate(unique_links[:MAX_UNITS]):
-        result = scrape_unit_detail(url)
-        if result and result.get("is_valid"):
-            all_units.append(result)
-            status = "[コラボ]" if result["is_collabo"] else "[通常]"
-            print(f"[{i+1}/{len(unique_links)}] {status} {result['name']}")
-        else:
-            name_placeholder = result['name'] if result else url
-            print(f"[{i+1}/{len(unique_links)}] スキップ：{name_placeholder}")
-        
-        # サーバー負荷軽減
-        time.sleep(1)
-        
-    with open(JSON_FILE, 'w', encoding='utf-8') as f:
-        json.dump(all_units, f, ensure_ascii=False, indent=4)
-    print(f"\n✅ 完了！")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verify", action="store_true", help="保存せず、既存JSONとの差分だけ確認")
+    ap.add_argument("--dump", action="store_true", help="取得HTMLを debug_unit_list.html に保存")
+    args = ap.parse_args()
+
+    print("味方データ取得中（一覧ページ1枚・数MBあります）...")
+    html = fetch_html(LIST_URL, dump_path="debug_unit_list.html" if args.dump else None)
+    data = extract_json_script(html, MARKER)
+    if not data or "rows" not in data:
+        with open("debug_unit_list.html", "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"❌ 埋め込みJSON（{MARKER}）が見つかりません。サイト構造が変わった可能性があります。")
+        print("   debug_unit_list.html を保存しました。probe_site.py の結果と一緒に共有してください。")
+        sys.exit(1)
+    print(f"JSON読み込みOK: format={data.get('format')} / 行数={len(data['rows'])}")
+
+    units, skipped = build_units(data)
+    print(f"ステータスなしでスキップした行: {skipped}")
+    new_list = to_json_list(units)
+    n, nforms, miss = sanity(new_list)
+    compare_with_old(new_list, old_index())
+
+    if n < 500 or miss["hp"] or miss["atk"]:
+        print("❌ 取得結果が不自然なため保存しませんでした。上のレポートを共有してください。")
+        sys.exit(1)
+    if args.verify:
+        print("--verify のため保存しません。")
+        return
+    if os.path.exists(JSON_FILE):
+        shutil.copy(JSON_FILE, JSON_FILE + ".bak")
+    with open(JSON_FILE, "w", encoding="utf-8") as f:
+        json.dump(new_list, f, ensure_ascii=False, indent=4)
+    print(f"\n✅ 完了！ {n}キャラを {JSON_FILE} に保存しました（旧ファイルは {JSON_FILE}.bak）。")
+
 
 if __name__ == "__main__":
     main()
