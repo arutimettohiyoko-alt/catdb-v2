@@ -27,6 +27,70 @@ MARKER = "data-list-status-data"
 JSON_FILE = "nyanko_encyclopedia.json"
 
 
+# ---------------------------------------------------------------- 本能・超本能
+# 本能スロットの「能力ID」→ 表示名。
+#   確認済み: サイトの特性テキストと突き合わせて意味が確定したもの
+#   推定  : ID順序と他サイトの本能一覧からの推定（label末尾に「(推定)」を付けて表示）
+# ここに無いIDは「本能ID○」と表示し、取得時のレポートに一覧を出します。
+TALENT_NAMES = {
+    1: "攻撃力低下", 2: "動きを止める", 3: "動きを遅くする",
+    10: "体力低下時の攻撃力上昇", 11: "1度だけ生き残る", 17: "波動",
+    20: "動きを遅くする耐性", 22: "波動耐性", 44: "攻撃力低下無効",
+    25: "生産コスト割引", 31: "基本攻撃力アップ", 32: "基本体力アップ",
+    46: "動きを遅くする無効", 55: "烈波無効", 67: "爆波",
+    27: "移動速度アップ(推定)",
+}
+unknown_talent_ids = {}
+
+
+def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
+    """1形態分の本能・超本能情報を返す（本能が無ければ None）。
+      slots           : 本能スロット一覧（能力ID・最大Lv・効果値・超本能かどうか）
+      abilities_normal: 本能を解放した状態の特性テキスト（旧データ形式）
+      abilities_full  : 超本能まで解放した状態の特性テキスト
+      resist_*        : 同「耐性（〇〇）」
+    """
+    calc = stats[sidx["calculation"]]
+    raw_slots = []
+    if isinstance(calc, list) and len(calc) > cidx.get("talents", 10**6):
+        raw_slots = calc[cidx["talents"]] or []
+    slots = []
+    for sl in raw_slots:
+        if not isinstance(sl, dict):
+            continue
+        aid = sl.get("ability")
+        is_super = (sl.get("requiredLevel") or 0) > 0
+        name = TALENT_NAMES.get(aid)
+        if name is None:
+            unknown_talent_ids.setdefault(aid, 0)
+            unknown_talent_ids[aid] += 1
+            name = f"本能ID{aid}"
+        slots.append({
+            "slot": sl.get("slot"), "id": aid, "name": name, "super": is_super,
+            "max": sl.get("max"), "values": sl.get("values"),
+        })
+    if not slots:
+        return None
+
+    tm = stats[sidx["traitModes"]] if "traitModes" in sidx else None
+    ab_n, rs_n = base_abilities, base_resist
+    ab_f, rs_f = None, None
+    if isinstance(tm, dict):
+        if "normal" in tm:
+            ab_n, rs_n = convert_traits(tm["normal"], enemy=False)
+        if "full" in tm:
+            ab_f, rs_f = convert_traits(tm["full"], enemy=False)
+    if ab_f is None:
+        ab_f, rs_f = ab_n, rs_n
+    return {
+        "has_normal": any(not x["super"] for x in slots),
+        "has_super": any(x["super"] for x in slots),
+        "slots": slots,
+        "abilities_normal": ab_n, "resist_normal": rs_n,
+        "abilities_full": ab_f, "resist_full": rs_f,
+    }
+
+
 def build_form(stats, sidx, cidx):
     """JSONの1形態分(stats)を、旧データと同じ形式のdictにする。"""
     hp = stats[sidx["hp"]]
@@ -45,7 +109,8 @@ def build_form(stats, sidx, cidx):
         recharge = to_str_num(stats[sidx["production"]])
 
     abilities, resist = convert_traits(stats[sidx["traits"]], enemy=False)
-    return {
+    talents = parse_talents(stats, sidx, cidx, abilities, resist)
+    form = {
         "hp": to_str_num(hp), "atk": to_str_num(atk),
         "dps": calc_dps(atk, freq, stats[sidx["dps"]]),
         "range": to_str_num(stats[sidx["range"]]),
@@ -59,6 +124,9 @@ def build_form(stats, sidx, cidx):
         "abilities": abilities,
         "resist": resist,
     }
+    if talents:
+        form["talents"] = talents
+    return form
 
 
 def build_units(data):
@@ -67,7 +135,7 @@ def build_units(data):
     sidx = {n: i for i, n in enumerate(schema[1])}
     cidx = {n: i for i, n in enumerate(schema[2])}
 
-    need = ["hp", "attack", "frequency", "range", "speed", "cost", "production", "area", "start", "kb", "traits", "dps", "calculation"]
+    need = ["hp", "attack", "frequency", "range", "speed", "cost", "production", "area", "start", "kb", "traits", "dps", "calculation"]  # traitModes は無くても動く
     missing = [k for k in need if k not in sidx]
     if missing:
         raise RuntimeError(f"JSONの列定義が想定と違います（見つからない列: {missing}）。schema={schema[1]}")
@@ -167,6 +235,12 @@ def sanity(new_list):
     collabo = sum(1 for u in new_list if u["is_collabo"])
     print(f"キャラ数 {len(new_list)} / 形態数 {len(forms)} / レアリティあり {rar} / コラボ {collabo} / 特性あり形態 {with_ab}")
     print("未取得(---)の件数:", {k: v for k, v in miss.items() if v} or "なし")
+    n_tal = sum(1 for f in forms if f.get("talents"))
+    n_sup = sum(1 for f in forms if f.get("talents") and f["talents"]["has_super"])
+    print(f"本能あり形態 {n_tal} / うち超本能あり {n_sup}")
+    if unknown_talent_ids:
+        print("⚠ 名前が未登録の本能ID（件数）:", dict(sorted(unknown_talent_ids.items(), key=lambda kv: -kv[1])))
+        print("   → これらは「本能ID○」と表示されます。意味が分かれば TALENT_NAMES に追加してください。")
     return len(new_list), len(forms), miss
 
 

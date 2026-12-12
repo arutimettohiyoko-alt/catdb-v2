@@ -175,6 +175,10 @@
   }
   .tag-target{ background:#e4dcc0; }
   .tag-immune{ background:#dfe9e6; border-color:#9fb8b2; color:#2f5951; }
+  .tag-resist{ background:#e6e3f1; border-color:#b3acd1; color:#443a78; }
+  .tag-talent{ background:#fbeccc; border-color:#d9b25e; color:#6b4a00; }
+  .tag-talent.tag-super{ background:#f6d6e4; border-color:#d98aae; color:#7a1f4a; }
+  .talent-line{ font-size:11px; color:#555; margin-top:3px; line-height:1.6; }
   .num{ font-family:var(--mono); font-weight:600; }
   .col-ability{ text-align:left; max-width:280px; font-size:.78em; color:var(--ink-soft); line-height:1.5; }
   .col-ability .more{ color:var(--mustard-dark); font-size:.85em; }
@@ -351,6 +355,25 @@
         </select>
       </div>
 
+      <h2>本能・超本能</h2>
+      <div class="f-group">
+        <label class="f-title">本能の有無</label>
+        <select name="talent_has">
+          <option value="all" {{ 'selected' if talent_has=='all' }}>すべて</option>
+          <option value="normal" {{ 'selected' if talent_has=='normal' }}>本能あり</option>
+          <option value="super" {{ 'selected' if talent_has=='super' }}>超本能あり</option>
+          <option value="none" {{ 'selected' if talent_has=='none' }}>本能なし</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <label class="f-title">特性の判定に使う状態（下の属性・特殊効果・耐性に適用）</label>
+        <select name="basis">
+          {% for bid, blabel in ability_basis_options %}
+          <option value="{{ bid }}" {{ 'selected' if ability_basis==bid }}>{{ blabel }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
       <h2>ステータス範囲</h2>
       {% for field, label in [('hp','体力'), ('atk','攻撃力'), ('dps','DPS'), ('range','射程'), ('speed','速度'), ('cost','コスト'), ('recharge','再生産(秒)')] %}
       <div class="f-group">
@@ -388,6 +411,26 @@
         {% for kid, label, _, _m in immunity_keywords %}
         <label class="kw-chip">
           <input type="checkbox" name="kw_{{ kid }}" value="1" {{ 'checked' if kid in selected_immunities }}>
+          {{ label }}
+        </label>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-top:16px;">耐性（〇〇耐性）</h2>
+      <div class="kw-grid">
+        {% for kid, label, _k in resist_keywords %}
+        <label class="kw-chip">
+          <input type="checkbox" name="kw_{{ kid }}" value="1" {{ 'checked' if kid in selected_resists }}>
+          {{ label }}
+        </label>
+        {% endfor %}
+      </div>
+
+      <h2 style="margin-top:16px;">本能の強化項目</h2>
+      <div class="kw-grid">
+        {% for kid, label, _i in talent_stat_keywords %}
+        <label class="kw-chip">
+          <input type="checkbox" name="kw_{{ kid }}" value="1" {{ 'checked' if kid in selected_tstats }}>
           {{ label }}
         </label>
         {% endfor %}
@@ -461,7 +504,14 @@
                 {% if c.rarity %}<span class="tag">{{ c.rarity }}</span>{% endif %}
                 {% if c.is_collabo %}<span class="tag tag-collabo">コラボ</span>{% endif %}
                 {% for kid in c.immunity_tags %}<span class="tag tag-immune">{{ immunity_labels[kid] }}</span>{% endfor %}
+                {% for kid in c.resist_tags %}<span class="tag tag-resist">{{ resist_labels[kid] }}</span>{% endfor %}
               </div>
+              {% if c.talent_normal or c.talent_super %}
+              <div class="talent-line">
+                {% if c.talent_normal %}<span class="tag tag-talent">本能</span> {{ c.talent_normal|join('・') }}{% endif %}
+                {% if c.talent_super %}<br><span class="tag tag-talent tag-super">超本能</span> {{ c.talent_super|join('・') }}{% endif %}
+              </div>
+              {% endif %}
               {% if c.matched_attrs %}
               <div class="attr-dots">
                 {% for kid in c.matched_attrs %}<span class="attr-dot attr-dot-{{ kid }}" title="{{ attribute_labels[kid] }}"></span>{% endfor %}

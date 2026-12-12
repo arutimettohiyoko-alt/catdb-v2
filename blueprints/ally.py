@@ -101,6 +101,40 @@ IMMUNITY_KEYWORDS = [
 PAIR_IMMUNITY_TOKEN_MAP = {text: kid for kid, _label, text, mode in IMMUNITY_KEYWORDS if mode == 'pair'}
 TEXT_IMMUNITY_ITEMS = [(kid, text) for kid, _label, text, mode in IMMUNITY_KEYWORDS if mode == 'text']
 
+# --- 耐性（新サイトの「耐性（〇〇）」。「無効」とは別枠） ----------------------
+RESIST_KEYWORDS = [
+    ("res_wave", "波動耐性", "波動"),
+    ("res_surge", "烈波耐性", "烈波"),
+    ("res_blast", "爆波耐性", "爆波"),
+    ("res_knockback", "ふっとばす耐性", "ふっとばす"),
+    ("res_stop", "動きを止める耐性", "止める"),
+    ("res_slow", "動きを遅くする耐性", "遅くする"),
+    ("res_atkdown", "攻撃力低下耐性", "攻撃力低下"),
+    ("res_curse", "古代の呪い耐性", "呪い"),
+    ("res_warp", "ワープ耐性", "ワープ"),
+    ("res_poison", "毒撃耐性", "毒撃"),
+]
+
+# --- 本能・超本能で強化できるステータス系（能力ID -> 表示名） -----------------
+# 能力IDは ingest_data.py の TALENT_NAMES と対応（27のみ推定）
+TALENT_STAT_KEYWORDS = [
+    ("ts_hp", "基本体力アップ", 32),
+    ("ts_atk", "基本攻撃力アップ", 31),
+    ("ts_cost", "生産コスト割引", 25),
+    ("ts_speed", "移動速度アップ(推定)", 27),
+]
+
+# --- 特性の判定に使う状態（本能・超本能の扱い） -------------------------------
+ABILITY_BASIS_OPTIONS = [
+    ("base", "初期状態（本能なし）"),
+    ("normal", "本能を解放した状態"),
+    ("full", "超本能まで解放した状態"),
+    ("tnew", "本能で新たに得る特性のみ"),
+    ("snew", "超本能で新たに得る特性のみ"),
+    ("anynew", "本能・超本能で新たに得る特性のみ"),
+]
+ABILITY_BASIS_IDS = [k for k, _l in ABILITY_BASIS_OPTIONS]
+
 RARITY_ORDER = ["基本", "EX", "レア", "激レア", "超激レア", "伝説レア"]
 
 # --- レベル成長ルール ------------------------------------------------------
@@ -441,6 +475,72 @@ def analyze_form_abilities(form_dict):
     return inflict_abilities, immunity_tags, matched_attrs
 
 
+def resist_tags(resist_list):
+    """['耐性（動きを遅くする 古代の呪い）', ...] -> 耐性キーワードidの集合"""
+    tags = set()
+    for text in resist_list or []:
+        for tok in re.sub(r'^耐性（|）$', '', text).split():
+            for kid, _label, key in RESIST_KEYWORDS:
+                if key in tok:
+                    tags.add(kid)
+    return tags
+
+
+def _analysis(abilities, resist):
+    inflict, imm, attrs = analyze_form_abilities({'abilities': abilities})
+    return {
+        'inflict': inflict, 'imm': imm, 'attrs': attrs,
+        'effects': compute_effect_matches(inflict),
+        'resist': resist_tags(resist),
+    }
+
+
+def analyze_with_basis(f, basis):
+    """本能・超本能の扱い(basis)に応じて、1形態の特性を解析して返す。
+    戻り値: dict(inflict, imm, attrs, effects, resist, calc_list)。判定不能(本能なしで new系)は None。
+      inflict   : 表示する特性テキスト（new系は「新たに得る」テキストのみ）
+      calc_list : 期待値計算などに使う特性テキスト（new系でも本能込みの全リスト）
+    """
+    t = f.get('talents')
+    base = _analysis(f.get('abilities', []), f.get('resist', []))
+    if basis == 'base' or (not t and basis in ('normal', 'full')):
+        base['calc_list'] = base['inflict']
+        return base
+    if not t:
+        return None  # 本能を持たないキャラは「新たに得る特性」を持たない
+    if (basis == 'tnew' and not t.get('has_normal')) or (basis == 'snew' and not t.get('has_super')):
+        return None
+    normal = _analysis(t.get('abilities_normal', f.get('abilities', [])), t.get('resist_normal', f.get('resist', [])))
+    full = _analysis(t.get('abilities_full', t.get('abilities_normal', f.get('abilities', []))), t.get('resist_full', t.get('resist_normal', f.get('resist', []))))
+    if basis == 'normal':
+        normal['calc_list'] = normal['inflict']
+        return normal
+    if basis == 'full':
+        full['calc_list'] = full['inflict']
+        return full
+    new, old = {'tnew': (normal, base), 'snew': (full, normal), 'anynew': (full, base)}[basis]
+    return {
+        'inflict': [x for x in new['inflict'] if x not in old['inflict']],
+        'imm': new['imm'] - old['imm'],
+        'attrs': new['attrs'] - old['attrs'],
+        'effects': new['effects'] - old['effects'],
+        'resist': new['resist'] - old['resist'],
+        'calc_list': new['inflict'],
+    }
+
+
+def talent_stat_ids(f, basis):
+    """basis に応じた範囲（本能のみ/超本能のみ/両方）で持つ、ステータス系本能の能力ID集合"""
+    t = f.get('talents')
+    if not t:
+        return set()
+    if basis in ('normal', 'tnew'):
+        return {s['id'] for s in t['slots'] if not s.get('super')}
+    if basis == 'snew':
+        return {s['id'] for s in t['slots'] if s.get('super')}
+    return {s['id'] for s in t['slots']}
+
+
 def compute_effect_matches(inflict_abilities):
     """inflict_abilities（無効ペア等を除いたテキスト一覧）から、
     該当する特殊効果キーワードidの集合を返す。"""
@@ -494,6 +594,10 @@ def zukan():
     target = args.get('target', 'all')
     rarity = args.get('rarity', 'all')
     form_choice = args.get('form', 'final')
+    ability_basis = args.get('basis', 'base')
+    if ability_basis not in ABILITY_BASIS_IDS:
+        ability_basis = 'base'
+    talent_has = args.get('talent_has', 'all')
     sort_key = args.get('sort', 'no')
     sort_dir = args.get('dir', 'asc')
     try:
@@ -512,6 +616,8 @@ def zukan():
     selected_attrs = [k for k, _l, _t in ATTRIBUTE_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_effects = [k for k, _l, _p, _r in EFFECT_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_immunities = [k for k, _l, _t, _m in IMMUNITY_KEYWORDS if args.get(f'kw_{k}') == '1']
+    selected_resists = [k for k, _l, _t in RESIST_KEYWORDS if args.get(f'kw_{k}') == '1']
+    selected_tstats = [k for k, _l, _i in TALENT_STAT_KEYWORDS if args.get(f'kw_{k}') == '1']
 
     results = []
     for char in all_characters:
@@ -533,7 +639,18 @@ def zukan():
         if target != 'all' and f.get('target') != target:
             continue
 
-        inflict_abilities, immunity_tags, matched_attrs = analyze_form_abilities(f)
+        tal = f.get('talents')
+        if talent_has == 'normal' and not (tal and tal.get('has_normal')):
+            continue
+        if talent_has == 'super' and not (tal and tal.get('has_super')):
+            continue
+        if talent_has == 'none' and tal:
+            continue
+
+        an = analyze_with_basis(f, ability_basis)
+        if an is None:
+            continue
+        inflict_abilities, immunity_tags, matched_attrs = an['inflict'], an['imm'], an['attrs']
 
         stat_values = {}
         skip = False
@@ -560,12 +677,21 @@ def zukan():
         if selected_attrs and not all(k in matched_attrs for k in selected_attrs):
             continue
 
-        effect_matches = compute_effect_matches(inflict_abilities) if selected_effects else set()
+        effect_matches = an['effects'] if selected_effects else set()
         if selected_effects and not all(k in effect_matches for k in selected_effects):
             continue
 
         if selected_immunities and not all(k in immunity_tags for k in selected_immunities):
             continue
+
+        if selected_resists and not all(k in an['resist'] for k in selected_resists):
+            continue
+
+        if selected_tstats:
+            have = talent_stat_ids(f, ability_basis)
+            need = {k: i for k, _l, i in TALENT_STAT_KEYWORDS}
+            if not all(need[k] in have for k in selected_tstats):
+                continue
 
         results.append({
             'id': char['id'],
@@ -580,8 +706,11 @@ def zukan():
             'abilities': inflict_abilities,
             'immunity_tags': immunity_tags,
             'matched_attrs': sorted(matched_attrs, key=lambda k: ATTR_IDS.index(k)),
-            'special_traits': compute_special_traits(inflict_abilities),
-            'ev_traits': compute_ev_traits(inflict_abilities),
+            'special_traits': compute_special_traits(an['calc_list']),
+            'ev_traits': compute_ev_traits(an['calc_list']),
+            'resist_tags': sorted(an['resist']),
+            'talent_normal': [s['name'] for s in tal['slots'] if not s.get('super')] if tal else [],
+            'talent_super': [s['name'] for s in tal['slots'] if s.get('super')] if tal else [],
             **stat_values,
         })
 
@@ -618,6 +747,14 @@ def zukan():
         attribute_keywords=ATTRIBUTE_KEYWORDS,
         effect_keywords=EFFECT_KEYWORDS,
         immunity_keywords=IMMUNITY_KEYWORDS,
+        resist_keywords=RESIST_KEYWORDS,
+        resist_labels={kid: label for kid, label, _t in RESIST_KEYWORDS},
+        talent_stat_keywords=TALENT_STAT_KEYWORDS,
+        selected_resists=selected_resists,
+        selected_tstats=selected_tstats,
+        ability_basis_options=ABILITY_BASIS_OPTIONS,
+        ability_basis=ability_basis,
+        talent_has=talent_has,
         immunity_labels=immunity_labels,
         attribute_labels=attribute_labels,
         selected_attrs=selected_attrs,
