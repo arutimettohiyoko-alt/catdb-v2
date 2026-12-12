@@ -178,6 +178,7 @@
   .tag-resist{ background:#e6e3f1; border-color:#b3acd1; color:#443a78; }
   .tag-talent{ background:#fbeccc; border-color:#d9b25e; color:#6b4a00; }
   .tag-talent.tag-super{ background:#f6d6e4; border-color:#d98aae; color:#7a1f4a; }
+  .f-note{ font-size:11px; color:#666; margin:2px 0 6px; }
   .talent-line{ font-size:11px; color:#555; margin-top:3px; line-height:1.6; }
   .num{ font-family:var(--mono); font-weight:600; }
   .col-ability{ text-align:left; max-width:280px; font-size:.78em; color:var(--ink-soft); line-height:1.5; }
@@ -426,12 +427,13 @@
         {% endfor %}
       </div>
 
-      <h2 style="margin-top:16px;">本能の強化項目</h2>
+      <h2 style="margin-top:16px;">持っている本能の種類</h2>
+      <div class="f-note">選んだ種類をすべて持つキャラに絞り込みます（「特性の判定に使う状態」で本能／超本能の範囲を切り替え）。</div>
       <div class="kw-grid">
-        {% for kid, label, _i in talent_stat_keywords %}
+        {% for tid, tname in talent_id_list %}
         <label class="kw-chip">
-          <input type="checkbox" name="kw_{{ kid }}" value="1" {{ 'checked' if kid in selected_tstats }}>
-          {{ label }}
+          <input type="checkbox" name="kw_tid_{{ tid }}" value="1" {{ 'checked' if tid in selected_tids }}>
+          {{ tname }}
         </label>
         {% endfor %}
       </div>

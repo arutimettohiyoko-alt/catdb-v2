@@ -33,14 +33,92 @@ JSON_FILE = "nyanko_encyclopedia.json"
 #   推定  : ID順序と他サイトの本能一覧からの推定（label末尾に「(推定)」を付けて表示）
 # ここに無いIDは「本能ID○」と表示し、取得時のレポートに一覧を出します。
 TALENT_NAMES = {
+    # --- 妨害・攻撃系（付与される特性テキストと一致を確認）
     1: "攻撃力低下", 2: "動きを止める", 3: "動きを遅くする",
-    10: "体力低下時の攻撃力上昇", 11: "1度だけ生き残る", 17: "波動",
-    20: "動きを遅くする耐性", 22: "波動耐性", 44: "攻撃力低下無効",
-    25: "生産コスト割引", 31: "基本攻撃力アップ", 32: "基本体力アップ",
-    46: "動きを遅くする無効", 55: "烈波無効", 67: "爆波",
-    27: "移動速度アップ(推定)",
+    5: "めっぽう強い", 6: "打たれ強い", 7: "超ダメージ", 8: "ふっとばす",
+    10: "体力低下時の攻撃力上昇", 11: "1度だけ生き残る",
+    13: "クリティカル", 14: "ゾンビキラー", 15: "バリアブレイク", 16: "お金x2(推定)",
+    17: "波動", 50: "渾身の一撃", 51: "攻撃無効化（回避）", 56: "烈波",
+    58: "悪魔シールド貫通", 59: "魂攻撃", 60: "呪い（特性封印）", 62: "小波動",
+    63: "超生命体特効", 64: "超獣特効", 65: "小烈波(推定)", 66: "超賢者特効",
+    67: "爆波", 68: "烈波カウンター",
+    # --- 耐性
+    18: "攻撃力低下耐性", 19: "動きを止める耐性(推定)", 20: "動きを遅くする耐性",
+    21: "ふっとばす耐性", 22: "波動耐性", 30: "古代の呪い耐性", 52: "毒撃耐性", 54: "烈波耐性(推定)",
+    # --- 無効
+    29: "古代の呪い無効", 44: "攻撃力低下無効", 45: "動きを止める無効", 46: "動きを遅くする無効",
+    47: "ふっとばす無効", 48: "波動無効", 49: "ワープ無効(推定)", 53: "毒撃無効", 55: "烈波無効",
+    # --- 対象属性の追加
+    33: "対象属性追加（赤い敵）(推定)", 34: "対象属性追加（浮いてる敵）(推定)", 35: "対象属性追加（黒い敵）",
+    36: "対象属性追加（メタルな敵）", 37: "対象属性追加（天使）", 38: "対象属性追加（エイリアン）",
+    39: "対象属性追加（ゾンビ）", 40: "対象属性追加（古代種）", 41: "対象属性追加（白い敵）",
+    57: "対象属性追加（悪魔）",
+    # --- ステータス系
+    25: "生産コスト割引", 26: "再生産短縮(推定)", 27: "移動速度アップ(推定)",
+    31: "基本攻撃力アップ", 32: "基本体力アップ",
 }
 unknown_talent_ids = {}
+
+# --- 本能IDの意味を推定するための診断用 -------------------------------------
+# 各スロットについて「その形態で、本能（超本能）を解放すると増える/変わる特性テキスト」を記録し、
+# 下のキーワードとの一致率からIDの意味を推測します（レポート表示専用。保存データには影響しません）。
+KEYWORDS = [
+    "ふっとばす", "動きを止める", "動きを遅くする", "攻撃力低下", "小波動", "小烈波", "波動", "烈波", "爆波",
+    "クリティカル", "渾身の一撃", "ゾンビキラー", "バリアブレイク", "シールド貫通", "お金x2", "1度だけ生き残る",
+    "めっぽう強い", "打たれ強い", "超打たれ強い", "超ダメージ", "極ダメージ", "魔女キラー", "使徒キラー",
+    "メタルキラー", "魂攻撃", "超生命体", "超獣", "超賢者", "遠方", "全方位", "連続攻撃", "攻撃力上昇",
+    "無効（波動", "無効（烈波", "無効（爆波", "無効（ふっとばす", "無効（止める", "無効（遅くする",
+    "無効（攻撃力低下", "無効（ワープ", "無効（古代の呪い", "無効（毒撃",
+    "耐性（波動", "耐性（烈波", "耐性（ふっとばす", "耐性（動きを止める", "耐性（止める",
+    "耐性（動きを遅くする", "耐性（遅くする", "耐性（攻撃力低下", "耐性（古代の呪い",
+    "波動ストッパー", "烈波カウンター", "呪い", "ワープ", "渾身", "撃破時", "対 ",
+]
+talent_obs = {}          # id -> {'n', 'super', 'kw': Counter, 'examples': [...]}
+slot_kw_total = {}       # kw -> 全スロット観測のうちそのkwが増えた回数
+slot_total = [0]
+_ctx = {"name": "?", "form": 0}
+
+
+def _observe_slot(aid, is_super, values, mx, delta):
+    from collections import Counter
+    o = talent_obs.setdefault(aid, {"n": 0, "super": 0, "kw": Counter(), "examples": [], "delta_n": 0})
+    o["n"] += 1
+    o["super"] += 1 if is_super else 0
+    joined = " ".join(delta)
+    if delta:
+        o["delta_n"] += 1
+    slot_total[0] += 1
+    for kw in KEYWORDS:
+        if kw in joined:
+            o["kw"][kw] += 1
+            slot_kw_total[kw] = slot_kw_total.get(kw, 0) + 1
+    if len(o["examples"]) < 3:
+        o["examples"].append((_ctx["name"], _ctx["form"], is_super, mx, values, delta[:2]))
+
+
+def talent_report(only_unknown=True):
+    lines = []
+    ids = sorted(talent_obs, key=lambda i: -talent_obs[i]["n"])
+    for aid in ids:
+        if only_unknown and aid in TALENT_NAMES:
+            continue
+        o = talent_obs[aid]
+        cands = []
+        for kw, c in o["kw"].items():
+            recall = c / o["n"]
+            prec = c / max(slot_kw_total.get(kw, 1), 1)
+            cands.append((min(recall, prec), kw, c, recall, prec))
+        cands.sort(reverse=True)
+        line = f"ID {aid}: {o['n']}件（超本能 {o['super']}件 / 特性テキストが変化 {o['delta_n']}件）"
+        lines.append(line)
+        if cands and cands[0][0] >= 0.3:
+            for sc, kw, c, rc, pr in cands[:2]:
+                lines.append(f"    推定候補「{kw}」: 一致 {c}件（このID内 {rc:.0%} / そのキーワード全体のうち {pr:.0%}）")
+        else:
+            lines.append("    テキスト変化から推定できず → ステータス系の本能の可能性（効果値の例を参照）")
+        for name, form, sup, mx, vals, delta in o["examples"]:
+            lines.append(f"    例: {name[-24:]} 第{form}形態 {'超本能' if sup else '本能'} 最大Lv{mx} 効果値{vals} 増えた特性: {delta}")
+    return "\n".join(lines)
 
 
 def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
@@ -82,6 +160,22 @@ def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
             ab_f, rs_f = convert_traits(tm["full"], enemy=False)
     if ab_f is None:
         ab_f, rs_f = ab_n, rs_n
+    base_all = list(base_abilities) + list(base_resist)
+    normal_all = list(ab_n) + list(rs_n)
+    full_all = list(ab_f) + list(rs_f)
+    def _pairs(lst):  # ['無効','（烈波）'] -> '無効（烈波）' にまとめる（診断用）
+        out, i = [], 0
+        while i < len(lst):
+            if lst[i] == "無効" and i + 1 < len(lst) and lst[i + 1].startswith("（"):
+                out.append("無効" + lst[i + 1]); i += 2
+            else:
+                out.append(lst[i]); i += 1
+        return out
+    base_all, normal_all, full_all = _pairs(base_all), _pairs(normal_all), _pairs(full_all)
+    delta_n = [x for x in normal_all if x not in base_all]
+    delta_s = [x for x in full_all if x not in normal_all]
+    for sl in slots:
+        _observe_slot(sl["id"], sl["super"], sl["values"], sl["max"], delta_s if sl["super"] else delta_n)
     return {
         "has_normal": any(not x["super"] for x in slots),
         "has_super": any(x["super"] for x in slots),
@@ -153,6 +247,7 @@ def build_units(data):
         uid, form_no = row[idx["id"]], int(row[idx["form"]])
         u = units.setdefault(uid, {"names": {}, "forms": {}, "rarity": row[idx["rarity"]], "collab": False})
         u["names"][form_no] = row[idx["name"]]
+        _ctx["name"], _ctx["form"] = f'{row[idx["id"]]} {row[idx["name"]]}', form_no
         u["forms"][form_no] = build_form(stats, sidx, cidx)
         u["collab"] = u["collab"] or bool(row[idx["collab"]])
     return units, skipped
@@ -248,6 +343,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true", help="保存せず、既存JSONとの差分だけ確認")
     ap.add_argument("--dump", action="store_true", help="取得HTMLを debug_unit_list.html に保存")
+    ap.add_argument("--talent-report", action="store_true", help="本能IDの診断レポートを talent_report.txt に出力（全ID対象）")
     args = ap.parse_args()
 
     print("味方データ取得中（一覧ページ1枚・数MBあります）...")
@@ -265,6 +361,11 @@ def main():
     print(f"ステータスなしでスキップした行: {skipped}")
     new_list = to_json_list(units)
     n, nforms, miss = sanity(new_list)
+    rep = talent_report(only_unknown=not args.talent_report)
+    if rep:
+        with open("talent_report.txt", "w", encoding="utf-8") as f:
+            f.write(rep)
+        print("本能IDの診断レポートを talent_report.txt に出力しました（名前未登録のIDの意味を推定する材料です）。")
     compare_with_old(new_list, old_index())
 
     if n < 500 or miss["hp"] or miss["atk"]:

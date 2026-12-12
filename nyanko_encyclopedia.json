@@ -697,7 +697,7 @@
                     {
                         "slot": "A",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -710,7 +710,7 @@
                     {
                         "slot": "B",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -723,7 +723,7 @@
                     {
                         "slot": "C",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -835,7 +835,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -848,7 +848,7 @@
                     {
                         "slot": "B",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -861,7 +861,7 @@
                     {
                         "slot": "C",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -995,7 +995,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -1272,7 +1272,7 @@
                     {
                         "slot": "A",
                         "id": 7,
-                        "name": "本能ID7",
+                        "name": "超ダメージ",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -1440,7 +1440,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -1675,7 +1675,7 @@
                     {
                         "slot": "A",
                         "id": 35,
-                        "name": "本能ID35",
+                        "name": "対象属性追加（黒い敵）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -1688,7 +1688,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -1842,7 +1842,7 @@
                     {
                         "slot": "C",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -1959,7 +1959,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -2111,7 +2111,7 @@
                     {
                         "slot": "A",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -2124,7 +2124,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -2250,7 +2250,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -2276,7 +2276,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -2394,7 +2394,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -2407,7 +2407,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -3123,7 +3123,7 @@
                     {
                         "slot": "B",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -3136,7 +3136,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -3266,7 +3266,7 @@
                     {
                         "slot": "A",
                         "id": 16,
-                        "name": "本能ID16",
+                        "name": "お金x2(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -3279,7 +3279,7 @@
                     {
                         "slot": "B",
                         "id": 38,
-                        "name": "本能ID38",
+                        "name": "対象属性追加（エイリアン）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -3427,7 +3427,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -3453,7 +3453,7 @@
                     {
                         "slot": "D",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -3657,7 +3657,7 @@
                     {
                         "slot": "H",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -3786,7 +3786,7 @@
                     {
                         "slot": "C",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4192,7 +4192,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4205,7 +4205,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4349,7 +4349,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4478,7 +4478,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4491,7 +4491,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4632,7 +4632,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -4645,7 +4645,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -4791,7 +4791,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -4843,7 +4843,7 @@
                     {
                         "slot": "G",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -4856,7 +4856,7 @@
                     {
                         "slot": "H",
                         "id": 36,
-                        "name": "本能ID36",
+                        "name": "対象属性追加（メタルな敵）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -4970,7 +4970,7 @@
                     {
                         "slot": "B",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -5035,7 +5035,7 @@
                     {
                         "slot": "G",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -5048,7 +5048,7 @@
                     {
                         "slot": "H",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -5331,7 +5331,7 @@
                     {
                         "slot": "A",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 5,
                         "values": [
@@ -5344,7 +5344,7 @@
                     {
                         "slot": "B",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -5486,7 +5486,7 @@
                     {
                         "slot": "B",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -5512,7 +5512,7 @@
                     {
                         "slot": "D",
                         "id": 52,
-                        "name": "本能ID52",
+                        "name": "毒撃耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -5645,7 +5645,7 @@
                     {
                         "slot": "C",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -5780,7 +5780,7 @@
                     {
                         "slot": "B",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -5948,7 +5948,7 @@
                     {
                         "slot": "D",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6051,7 +6051,7 @@
                     {
                         "slot": "A",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -6064,7 +6064,7 @@
                     {
                         "slot": "B",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -6077,7 +6077,7 @@
                     {
                         "slot": "C",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6208,7 +6208,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6221,7 +6221,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -6453,7 +6453,7 @@
                     {
                         "slot": "C",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6567,7 +6567,7 @@
                     {
                         "slot": "A",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6580,7 +6580,7 @@
                     {
                         "slot": "B",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6619,7 +6619,7 @@
                     {
                         "slot": "E",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -6722,7 +6722,7 @@
                     {
                         "slot": "B",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6774,7 +6774,7 @@
                     {
                         "slot": "F",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -6787,7 +6787,7 @@
                     {
                         "slot": "G",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -6800,7 +6800,7 @@
                     {
                         "slot": "H",
                         "id": 16,
-                        "name": "本能ID16",
+                        "name": "お金x2(推定)",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -6896,7 +6896,7 @@
                     {
                         "slot": "A",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -6909,7 +6909,7 @@
                     {
                         "slot": "B",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -6948,7 +6948,7 @@
                     {
                         "slot": "E",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -7071,7 +7071,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -7183,7 +7183,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -7370,7 +7370,7 @@
                     {
                         "slot": "A",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -7691,7 +7691,7 @@
                     {
                         "slot": "A",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -7704,7 +7704,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -7717,7 +7717,7 @@
                     {
                         "slot": "C",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -8086,7 +8086,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -8239,7 +8239,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -8291,7 +8291,7 @@
                     {
                         "slot": "F",
                         "id": 34,
-                        "name": "本能ID34",
+                        "name": "対象属性追加（浮いてる敵）(推定)",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -8317,7 +8317,7 @@
                     {
                         "slot": "H",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -8440,7 +8440,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -8548,7 +8548,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -8758,7 +8758,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -8862,7 +8862,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9007,7 +9007,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9118,7 +9118,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9608,7 +9608,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9621,7 +9621,7 @@
                     {
                         "slot": "C",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9660,7 +9660,7 @@
                     {
                         "slot": "F",
                         "id": 64,
-                        "name": "本能ID64",
+                        "name": "超獣特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -9673,7 +9673,7 @@
                     {
                         "slot": "G",
                         "id": 66,
-                        "name": "本能ID66",
+                        "name": "超賢者特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -9791,7 +9791,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -9817,7 +9817,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -9869,7 +9869,7 @@
                     {
                         "slot": "G",
                         "id": 36,
-                        "name": "本能ID36",
+                        "name": "対象属性追加（メタルな敵）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -9882,7 +9882,7 @@
                     {
                         "slot": "H",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -9981,7 +9981,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -9994,7 +9994,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -10007,7 +10007,7 @@
                     {
                         "slot": "C",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -10072,7 +10072,7 @@
                     {
                         "slot": "H",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -10171,7 +10171,7 @@
                     {
                         "slot": "A",
                         "id": 6,
-                        "name": "本能ID6",
+                        "name": "打たれ強い",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -10184,7 +10184,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -10236,7 +10236,7 @@
                     {
                         "slot": "F",
                         "id": 66,
-                        "name": "本能ID66",
+                        "name": "超賢者特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -10362,7 +10362,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -10375,7 +10375,7 @@
                     {
                         "slot": "B",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -10388,7 +10388,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -10453,7 +10453,7 @@
                     {
                         "slot": "H",
                         "id": 64,
-                        "name": "本能ID64",
+                        "name": "超獣特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11481,7 +11481,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -11533,7 +11533,7 @@
                     {
                         "slot": "G",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11649,7 +11649,7 @@
                     {
                         "slot": "A",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -11675,7 +11675,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -11714,7 +11714,7 @@
                     {
                         "slot": "F",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11727,7 +11727,7 @@
                     {
                         "slot": "G",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11919,7 +11919,7 @@
                     {
                         "slot": "G",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11932,7 +11932,7 @@
                     {
                         "slot": "H",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -11958,7 +11958,7 @@
                     {
                         "slot": "J",
                         "id": 5,
-                        "name": "本能ID5",
+                        "name": "めっぽう強い",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -11971,7 +11971,7 @@
                     {
                         "slot": "K",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -12882,7 +12882,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -12947,7 +12947,7 @@
                     {
                         "slot": "F",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -12960,7 +12960,7 @@
                     {
                         "slot": "G",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -12986,7 +12986,7 @@
                     {
                         "slot": "I",
                         "id": 66,
-                        "name": "本能ID66",
+                        "name": "超賢者特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -13083,7 +13083,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -13096,7 +13096,7 @@
                     {
                         "slot": "B",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -13148,7 +13148,7 @@
                     {
                         "slot": "F",
                         "id": 33,
-                        "name": "本能ID33",
+                        "name": "対象属性追加（赤い敵）(推定)",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -13161,7 +13161,7 @@
                     {
                         "slot": "G",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -13174,7 +13174,7 @@
                     {
                         "slot": "H",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -13730,7 +13730,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -13743,7 +13743,7 @@
                     {
                         "slot": "C",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -13795,7 +13795,7 @@
                     {
                         "slot": "G",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -13906,7 +13906,7 @@
                     {
                         "slot": "A",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -13919,7 +13919,7 @@
                     {
                         "slot": "B",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -13932,7 +13932,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14016,7 +14016,7 @@
                     {
                         "slot": "A",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14029,7 +14029,7 @@
                     {
                         "slot": "B",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -14042,7 +14042,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14234,7 +14234,7 @@
                     {
                         "slot": "F",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -14247,7 +14247,7 @@
                     {
                         "slot": "G",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -14260,7 +14260,7 @@
                     {
                         "slot": "H",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -14357,7 +14357,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14370,7 +14370,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14383,7 +14383,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -14465,7 +14465,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14478,7 +14478,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -14491,7 +14491,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -14614,7 +14614,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -14717,7 +14717,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15056,7 +15056,7 @@
                     {
                         "slot": "B",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15069,7 +15069,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -15108,7 +15108,7 @@
                     {
                         "slot": "F",
                         "id": 66,
-                        "name": "本能ID66",
+                        "name": "超賢者特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -15121,7 +15121,7 @@
                     {
                         "slot": "G",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -15287,7 +15287,7 @@
                     {
                         "slot": "A",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15300,7 +15300,7 @@
                     {
                         "slot": "B",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -15339,7 +15339,7 @@
                     {
                         "slot": "E",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15431,7 +15431,7 @@
                     {
                         "slot": "A",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15444,7 +15444,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -15457,7 +15457,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15579,7 +15579,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15592,7 +15592,7 @@
                     {
                         "slot": "B",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -15605,7 +15605,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15740,7 +15740,7 @@
                     {
                         "slot": "B",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15753,7 +15753,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -15885,7 +15885,7 @@
                     {
                         "slot": "B",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16031,7 +16031,7 @@
                     {
                         "slot": "B",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -16313,7 +16313,7 @@
                     {
                         "slot": "B",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16449,7 +16449,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -16462,7 +16462,7 @@
                     {
                         "slot": "B",
                         "id": 38,
-                        "name": "本能ID38",
+                        "name": "対象属性追加（エイリアン）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16737,7 +16737,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16750,7 +16750,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16763,7 +16763,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -16849,7 +16849,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16862,7 +16862,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -16875,7 +16875,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -17015,7 +17015,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17120,7 +17120,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17311,7 +17311,7 @@
                     {
                         "slot": "A",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17324,7 +17324,7 @@
                     {
                         "slot": "B",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17337,7 +17337,7 @@
                     {
                         "slot": "C",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17717,7 +17717,7 @@
                     {
                         "slot": "C",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -17851,7 +17851,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -17864,7 +17864,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -17986,7 +17986,7 @@
                     {
                         "slot": "A",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18012,7 +18012,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18173,7 +18173,7 @@
                     {
                         "slot": "D",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18381,7 +18381,7 @@
                     {
                         "slot": "D",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18394,7 +18394,7 @@
                     {
                         "slot": "E",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18490,7 +18490,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18503,7 +18503,7 @@
                     {
                         "slot": "B",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18711,7 +18711,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18724,7 +18724,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18827,7 +18827,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -18840,7 +18840,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -19070,7 +19070,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -19083,7 +19083,7 @@
                     {
                         "slot": "B",
                         "id": 52,
-                        "name": "本能ID52",
+                        "name": "毒撃耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -19380,7 +19380,7 @@
                     {
                         "slot": "B",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20084,7 +20084,7 @@
                     {
                         "slot": "F",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -20097,7 +20097,7 @@
                     {
                         "slot": "G",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -20212,7 +20212,7 @@
                     {
                         "slot": "B",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20264,7 +20264,7 @@
                     {
                         "slot": "F",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -20277,7 +20277,7 @@
                     {
                         "slot": "G",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -20375,7 +20375,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20388,7 +20388,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20401,7 +20401,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20484,7 +20484,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20497,7 +20497,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20510,7 +20510,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20657,7 +20657,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20670,7 +20670,7 @@
                     {
                         "slot": "D",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20781,7 +20781,7 @@
                     {
                         "slot": "A",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20794,7 +20794,7 @@
                     {
                         "slot": "B",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -20807,7 +20807,7 @@
                     {
                         "slot": "C",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20947,7 +20947,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -20960,7 +20960,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -21291,7 +21291,7 @@
                     {
                         "slot": "E",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -21304,7 +21304,7 @@
                     {
                         "slot": "F",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -21633,7 +21633,7 @@
                     {
                         "slot": "A",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -21646,7 +21646,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -21772,7 +21772,7 @@
                     {
                         "slot": "A",
                         "id": 52,
-                        "name": "本能ID52",
+                        "name": "毒撃耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -21785,7 +21785,7 @@
                     {
                         "slot": "B",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -21798,7 +21798,7 @@
                     {
                         "slot": "C",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -21920,7 +21920,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -21946,7 +21946,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -22069,7 +22069,7 @@
                     {
                         "slot": "A",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -22082,7 +22082,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -22176,7 +22176,7 @@
                     {
                         "slot": "A",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -22189,7 +22189,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -22975,7 +22975,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -22988,7 +22988,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -23001,7 +23001,7 @@
                     {
                         "slot": "C",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -23040,7 +23040,7 @@
                     {
                         "slot": "F",
                         "id": 41,
-                        "name": "本能ID41",
+                        "name": "対象属性追加（白い敵）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -23066,7 +23066,7 @@
                     {
                         "slot": "H",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -23815,7 +23815,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -23841,7 +23841,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -23978,7 +23978,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -23991,7 +23991,7 @@
                     {
                         "slot": "C",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -24237,7 +24237,7 @@
                     {
                         "slot": "A",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -24250,7 +24250,7 @@
                     {
                         "slot": "B",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -24263,7 +24263,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -24380,7 +24380,7 @@
                     {
                         "slot": "A",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -24519,7 +24519,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -24532,7 +24532,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -24545,7 +24545,7 @@
                     {
                         "slot": "C",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25200,7 +25200,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25213,7 +25213,7 @@
                     {
                         "slot": "C",
                         "id": 39,
-                        "name": "本能ID39",
+                        "name": "対象属性追加（ゾンビ）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -25252,7 +25252,7 @@
                     {
                         "slot": "F",
                         "id": 64,
-                        "name": "本能ID64",
+                        "name": "超獣特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -25304,7 +25304,7 @@
                     {
                         "slot": "J",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -25405,7 +25405,7 @@
                     {
                         "slot": "A",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25431,7 +25431,7 @@
                     {
                         "slot": "C",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25496,7 +25496,7 @@
                     {
                         "slot": "H",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -25607,7 +25607,7 @@
                     {
                         "slot": "B",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25633,7 +25633,7 @@
                     {
                         "slot": "D",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25646,7 +25646,7 @@
                     {
                         "slot": "E",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25837,7 +25837,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -25850,7 +25850,7 @@
                     {
                         "slot": "B",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25863,7 +25863,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -25902,7 +25902,7 @@
                     {
                         "slot": "F",
                         "id": 5,
-                        "name": "本能ID5",
+                        "name": "めっぽう強い",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -26575,7 +26575,7 @@
                     {
                         "slot": "A",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -26588,7 +26588,7 @@
                     {
                         "slot": "B",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -26640,7 +26640,7 @@
                     {
                         "slot": "F",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -26766,7 +26766,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -26779,7 +26779,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -26831,7 +26831,7 @@
                     {
                         "slot": "G",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -26844,7 +26844,7 @@
                     {
                         "slot": "H",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -27672,7 +27672,7 @@
                     {
                         "slot": "C",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -28579,7 +28579,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -28605,7 +28605,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -28822,7 +28822,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -28939,7 +28939,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29077,7 +29077,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29090,7 +29090,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29103,7 +29103,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29116,7 +29116,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29199,7 +29199,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29212,7 +29212,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29225,7 +29225,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29238,7 +29238,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29379,7 +29379,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29392,7 +29392,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29405,7 +29405,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29508,7 +29508,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29521,7 +29521,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29534,7 +29534,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29671,7 +29671,7 @@
                     {
                         "slot": "A",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29684,7 +29684,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29697,7 +29697,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -29822,7 +29822,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -29835,7 +29835,7 @@
                     {
                         "slot": "B",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30042,7 +30042,7 @@
                     {
                         "slot": "C",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -30165,7 +30165,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -30191,7 +30191,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30307,7 +30307,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30448,7 +30448,7 @@
                     {
                         "slot": "A",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30474,7 +30474,7 @@
                     {
                         "slot": "C",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30704,7 +30704,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30717,7 +30717,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -30730,7 +30730,7 @@
                     {
                         "slot": "C",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -31054,7 +31054,7 @@
                     {
                         "slot": "A",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -31067,7 +31067,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -31080,7 +31080,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -31332,7 +31332,7 @@
                     {
                         "slot": "A",
                         "id": 38,
-                        "name": "本能ID38",
+                        "name": "対象属性追加（エイリアン）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -31345,7 +31345,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -31358,7 +31358,7 @@
                     {
                         "slot": "C",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -31672,7 +31672,7 @@
                     {
                         "slot": "A",
                         "id": 41,
-                        "name": "本能ID41",
+                        "name": "対象属性追加（白い敵）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -31685,7 +31685,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -31698,7 +31698,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -32004,7 +32004,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32017,7 +32017,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32030,7 +32030,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -32069,7 +32069,7 @@
                     {
                         "slot": "F",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -32187,7 +32187,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32200,7 +32200,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32252,7 +32252,7 @@
                     {
                         "slot": "F",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -32278,7 +32278,7 @@
                     {
                         "slot": "H",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -32388,7 +32388,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32401,7 +32401,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32453,7 +32453,7 @@
                     {
                         "slot": "F",
                         "id": 66,
-                        "name": "本能ID66",
+                        "name": "超賢者特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -32608,7 +32608,7 @@
                     {
                         "slot": "C",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32732,7 +32732,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -32758,7 +32758,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -32797,7 +32797,7 @@
                     {
                         "slot": "F",
                         "id": 68,
-                        "name": "本能ID68",
+                        "name": "烈波カウンター",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -32810,7 +32810,7 @@
                     {
                         "slot": "G",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -32987,7 +32987,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -33000,7 +33000,7 @@
                     {
                         "slot": "B",
                         "id": 54,
-                        "name": "本能ID54",
+                        "name": "烈波耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -33013,7 +33013,7 @@
                     {
                         "slot": "C",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -33225,7 +33225,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -33251,7 +33251,7 @@
                     {
                         "slot": "C",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -33372,7 +33372,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -33385,7 +33385,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -33760,7 +33760,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -33825,7 +33825,7 @@
                     {
                         "slot": "F",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -34078,7 +34078,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -34091,7 +34091,7 @@
                     {
                         "slot": "C",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -34259,7 +34259,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -34272,7 +34272,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -34324,7 +34324,7 @@
                     {
                         "slot": "F",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -34337,7 +34337,7 @@
                     {
                         "slot": "G",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -34350,7 +34350,7 @@
                     {
                         "slot": "H",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -34447,7 +34447,7 @@
                     {
                         "slot": "A",
                         "id": 13,
-                        "name": "本能ID13",
+                        "name": "クリティカル",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -34473,7 +34473,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -34525,7 +34525,7 @@
                     {
                         "slot": "G",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -34656,7 +34656,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -34771,7 +34771,7 @@
                     {
                         "slot": "B",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -35223,7 +35223,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -35236,7 +35236,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -35340,7 +35340,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -35353,7 +35353,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -35485,7 +35485,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -35511,7 +35511,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -36243,7 +36243,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -36256,7 +36256,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -36269,7 +36269,7 @@
                     {
                         "slot": "C",
                         "id": 21,
-                        "name": "本能ID21",
+                        "name": "ふっとばす耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -36391,7 +36391,7 @@
                     {
                         "slot": "A",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -36404,7 +36404,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -36417,7 +36417,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -37696,7 +37696,7 @@
                     {
                         "slot": "A",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -37810,7 +37810,7 @@
                     {
                         "slot": "A",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -38100,7 +38100,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -38126,7 +38126,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -38210,7 +38210,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -38236,7 +38236,7 @@
                     {
                         "slot": "C",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39191,7 +39191,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39204,7 +39204,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -39217,7 +39217,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39328,7 +39328,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39341,7 +39341,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -39354,7 +39354,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39901,7 +39901,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -39914,7 +39914,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -39927,7 +39927,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40021,7 +40021,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40034,7 +40034,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40047,7 +40047,7 @@
                     {
                         "slot": "C",
                         "id": 18,
-                        "name": "本能ID18",
+                        "name": "攻撃力低下耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40319,7 +40319,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40332,7 +40332,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40345,7 +40345,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40439,7 +40439,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40452,7 +40452,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40465,7 +40465,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40692,7 +40692,7 @@
                     {
                         "slot": "A",
                         "id": 5,
-                        "name": "本能ID5",
+                        "name": "めっぽう強い",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40718,7 +40718,7 @@
                     {
                         "slot": "C",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -40863,7 +40863,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -40876,7 +40876,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -41068,7 +41068,7 @@
                     {
                         "slot": "A",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -41133,7 +41133,7 @@
                     {
                         "slot": "F",
                         "id": 56,
-                        "name": "本能ID56",
+                        "name": "烈波",
                         "super": true,
                         "max": 10,
                         "values": [
@@ -41159,7 +41159,7 @@
                     {
                         "slot": "H",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -42296,7 +42296,7 @@
                     {
                         "slot": "B",
                         "id": 53,
-                        "name": "本能ID53",
+                        "name": "毒撃無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -42309,7 +42309,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -42661,7 +42661,7 @@
                     {
                         "slot": "A",
                         "id": 7,
-                        "name": "本能ID7",
+                        "name": "超ダメージ",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -42687,7 +42687,7 @@
                     {
                         "slot": "C",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -42989,7 +42989,7 @@
                     {
                         "slot": "A",
                         "id": 14,
-                        "name": "本能ID14",
+                        "name": "ゾンビキラー",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -43002,7 +43002,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -43140,7 +43140,7 @@
                     {
                         "slot": "A",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -43153,7 +43153,7 @@
                     {
                         "slot": "B",
                         "id": 8,
-                        "name": "本能ID8",
+                        "name": "ふっとばす",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -43297,7 +43297,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -43323,7 +43323,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -44069,7 +44069,7 @@
                     {
                         "slot": "A",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -44082,7 +44082,7 @@
                     {
                         "slot": "B",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -44095,7 +44095,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -44751,7 +44751,7 @@
                     {
                         "slot": "A",
                         "id": 57,
-                        "name": "本能ID57",
+                        "name": "対象属性追加（悪魔）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -44777,7 +44777,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -44918,7 +44918,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -45028,7 +45028,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -45215,7 +45215,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -45228,7 +45228,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -45446,7 +45446,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -45600,7 +45600,7 @@
                     {
                         "slot": "A",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -45626,7 +45626,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -46383,7 +46383,7 @@
                     {
                         "slot": "A",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -46396,7 +46396,7 @@
                     {
                         "slot": "B",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -46666,7 +46666,7 @@
                     {
                         "slot": "A",
                         "id": 6,
-                        "name": "本能ID6",
+                        "name": "打たれ強い",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -46679,7 +46679,7 @@
                     {
                         "slot": "B",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -46839,7 +46839,7 @@
                     {
                         "slot": "B",
                         "id": 49,
-                        "name": "本能ID49",
+                        "name": "ワープ無効(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -46852,7 +46852,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -47031,7 +47031,7 @@
                     {
                         "slot": "A",
                         "id": 33,
-                        "name": "本能ID33",
+                        "name": "対象属性追加（赤い敵）(推定)",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -47044,7 +47044,7 @@
                     {
                         "slot": "B",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -47057,7 +47057,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -47591,7 +47591,7 @@
                     {
                         "slot": "A",
                         "id": 5,
-                        "name": "本能ID5",
+                        "name": "めっぽう強い",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -47617,7 +47617,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -47656,7 +47656,7 @@
                     {
                         "slot": "F",
                         "id": 35,
-                        "name": "本能ID35",
+                        "name": "対象属性追加（黒い敵）",
                         "super": true,
                         "max": 1,
                         "values": [
@@ -47791,7 +47791,7 @@
                     {
                         "slot": "A",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -48527,7 +48527,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -49378,7 +49378,7 @@
                     {
                         "slot": "C",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -50023,7 +50023,7 @@
                     {
                         "slot": "A",
                         "id": 40,
-                        "name": "本能ID40",
+                        "name": "対象属性追加（古代種）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -50036,7 +50036,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -50049,7 +50049,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -50888,7 +50888,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -51464,7 +51464,7 @@
                     {
                         "slot": "A",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -51503,7 +51503,7 @@
                     {
                         "slot": "D",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -52907,7 +52907,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -52920,7 +52920,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -53056,7 +53056,7 @@
                     {
                         "slot": "A",
                         "id": 51,
-                        "name": "本能ID51",
+                        "name": "攻撃無効化（回避）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -53069,7 +53069,7 @@
                     {
                         "slot": "B",
                         "id": 45,
-                        "name": "本能ID45",
+                        "name": "動きを止める無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -53108,7 +53108,7 @@
                     {
                         "slot": "E",
                         "id": 26,
-                        "name": "本能ID26",
+                        "name": "再生産短縮(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -53394,7 +53394,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -53407,7 +53407,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -54175,7 +54175,7 @@
                     {
                         "slot": "A",
                         "id": 58,
-                        "name": "本能ID58",
+                        "name": "悪魔シールド貫通",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -54188,7 +54188,7 @@
                     {
                         "slot": "B",
                         "id": 29,
-                        "name": "本能ID29",
+                        "name": "古代の呪い無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -54347,7 +54347,7 @@
                     {
                         "slot": "A",
                         "id": 63,
-                        "name": "本能ID63",
+                        "name": "超生命体特効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -54373,7 +54373,7 @@
                     {
                         "slot": "C",
                         "id": 47,
-                        "name": "本能ID47",
+                        "name": "ふっとばす無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -54386,7 +54386,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -54523,7 +54523,7 @@
                     {
                         "slot": "A",
                         "id": 60,
-                        "name": "本能ID60",
+                        "name": "呪い（特性封印）",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -54699,7 +54699,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -55184,7 +55184,7 @@
                     {
                         "slot": "A",
                         "id": 37,
-                        "name": "本能ID37",
+                        "name": "対象属性追加（天使）",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -55210,7 +55210,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -55594,7 +55594,7 @@
                     {
                         "slot": "A",
                         "id": 15,
-                        "name": "本能ID15",
+                        "name": "バリアブレイク",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -55607,7 +55607,7 @@
                     {
                         "slot": "B",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -55620,7 +55620,7 @@
                     {
                         "slot": "C",
                         "id": 50,
-                        "name": "本能ID50",
+                        "name": "渾身の一撃",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -55813,7 +55813,7 @@
                     {
                         "slot": "A",
                         "id": 62,
-                        "name": "本能ID62",
+                        "name": "小波動",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -55839,7 +55839,7 @@
                     {
                         "slot": "C",
                         "id": 30,
-                        "name": "本能ID30",
+                        "name": "古代の呪い耐性",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -56264,7 +56264,7 @@
                     {
                         "slot": "B",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -56658,7 +56658,7 @@
                     {
                         "slot": "A",
                         "id": 48,
-                        "name": "本能ID48",
+                        "name": "波動無効",
                         "super": false,
                         "max": 1,
                         "values": [
@@ -57241,7 +57241,7 @@
                     {
                         "slot": "A",
                         "id": 65,
-                        "name": "本能ID65",
+                        "name": "小烈波(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -57679,7 +57679,7 @@
                     {
                         "slot": "C",
                         "id": 19,
-                        "name": "本能ID19",
+                        "name": "動きを止める耐性(推定)",
                         "super": false,
                         "max": 10,
                         "values": [
@@ -57692,7 +57692,7 @@
                     {
                         "slot": "D",
                         "id": 59,
-                        "name": "本能ID59",
+                        "name": "魂攻撃",
                         "super": false,
                         "max": 1,
                         "values": [
