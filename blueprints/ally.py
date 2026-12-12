@@ -115,14 +115,19 @@ RESIST_KEYWORDS = [
     ("res_poison", "毒撃耐性", "毒撃"),
 ]
 
-# --- 本能・超本能で強化できるステータス系（能力ID -> 表示名） -----------------
-# 能力IDは ingest_data.py の TALENT_NAMES と対応（27のみ推定）
-TALENT_STAT_KEYWORDS = [
-    ("ts_hp", "基本体力アップ", 32),
-    ("ts_atk", "基本攻撃力アップ", 31),
-    ("ts_cost", "生産コスト割引", 25),
-    ("ts_speed", "移動速度アップ(推定)", 27),
-]
+# --- 本能・超本能の種類（絞り込みチップ） ------------------------------------
+# JSONに保存されている本能スロット（能力ID・名前）から、実際に存在するものを自動で一覧化する。
+# 名前は ingest_data.py の TALENT_NAMES 由来（変更したら ingest_data.py を再実行）。
+def build_talent_id_list(chars):
+    seen = {}
+    for c in chars:
+        for fk in ('form1', 'form2', 'form3', 'form4'):
+            f = c.get(fk)
+            if f and f.get('talents'):
+                for s in f['talents'].get('slots', []):
+                    seen[s['id']] = s.get('name') or f"本能ID{s['id']}"
+    return sorted(seen.items())
+
 
 # --- 特性の判定に使う状態（本能・超本能の扱い） -------------------------------
 ABILITY_BASIS_OPTIONS = [
@@ -582,6 +587,7 @@ def to_float(v):
 
 
 all_characters = load_data()
+TALENT_ID_LIST = build_talent_id_list(all_characters)
 HAS_RARITY_DATA = any(c.get('rarity') for c in all_characters)
 
 
@@ -617,7 +623,7 @@ def zukan():
     selected_effects = [k for k, _l, _p, _r in EFFECT_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_immunities = [k for k, _l, _t, _m in IMMUNITY_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_resists = [k for k, _l, _t in RESIST_KEYWORDS if args.get(f'kw_{k}') == '1']
-    selected_tstats = [k for k, _l, _i in TALENT_STAT_KEYWORDS if args.get(f'kw_{k}') == '1']
+    selected_tids = [i for i, _n in TALENT_ID_LIST if args.get(f'kw_tid_{i}') == '1']
 
     results = []
     for char in all_characters:
@@ -687,10 +693,9 @@ def zukan():
         if selected_resists and not all(k in an['resist'] for k in selected_resists):
             continue
 
-        if selected_tstats:
+        if selected_tids:
             have = talent_stat_ids(f, ability_basis)
-            need = {k: i for k, _l, i in TALENT_STAT_KEYWORDS}
-            if not all(need[k] in have for k in selected_tstats):
+            if not all(i in have for i in selected_tids):
                 continue
 
         results.append({
@@ -749,9 +754,9 @@ def zukan():
         immunity_keywords=IMMUNITY_KEYWORDS,
         resist_keywords=RESIST_KEYWORDS,
         resist_labels={kid: label for kid, label, _t in RESIST_KEYWORDS},
-        talent_stat_keywords=TALENT_STAT_KEYWORDS,
+        talent_id_list=TALENT_ID_LIST,
         selected_resists=selected_resists,
-        selected_tstats=selected_tstats,
+        selected_tids=selected_tids,
         ability_basis_options=ABILITY_BASIS_OPTIONS,
         ability_basis=ability_basis,
         talent_has=talent_has,
