@@ -82,6 +82,9 @@ PARAM_LABELS = {
     65: ["発動確率%", "小烈波Lv", "発生位置（÷4で実値）", "範囲幅（÷4で実値）"],
 }
 unknown_talent_ids = {}
+skipped_slots = []   # 解釈できなかったスロット（診断用）
+TALENT_POOL = None   # 本能スロットが辞書参照(数値)になっている場合の辞書
+SLOT_KEYS = ["slot", "max", "ability", "min", "values", "requiredLevel"]
 
 # --- 本能IDの意味を推定するための診断用 -------------------------------------
 # 各スロットについて「その形態で、本能（超本能）を解放すると増える/変わる特性テキスト」を記録し、
@@ -145,6 +148,39 @@ def talent_report(only_unknown=True):
     return "\n".join(lines)
 
 
+def write_structure_debug(data, path="talent_debug.txt"):
+    """本能が1件も取れなかったとき用: データ構造の要約を書き出す（原因調査用）。"""
+    lines = []
+    lines.append(f"JSON直下のキー: {list(data.keys())} / format={data.get('format')} / origin={data.get('origin')}")
+    for k, v in (data.get("pools") or {}).items():
+        head = v[0] if isinstance(v, list) and v else v
+        lines.append(f"pools[{k}]: 型={type(v).__name__} 長さ={len(v) if hasattr(v, '__len__') else '-'} 先頭={json.dumps(head, ensure_ascii=False)[:300]}")
+    lines.append("schema: " + json.dumps(data.get("schema"), ensure_ascii=False)[:2500])
+    schema = data["schema"]
+    idx = {n: i for i, n in enumerate(schema[0])}
+    sidx = {n: i for i, n in enumerate(schema[1])}
+    cidx = {n: i for i, n in enumerate(schema[2])} if len(schema) > 2 else {}
+    shown = 0
+    for r in data["rows"]:
+        if r[0] in ("0013", "0009") and r[1] == 3 and shown < 2:
+            lines.append(f"--- {r[0]} 第3形態 stats(生): " + json.dumps(r[idx["stats"]], ensure_ascii=False)[:3500])
+            shown += 1
+    from collections import Counter
+    types = Counter()
+    for r in data["rows"]:
+        st = r[idx["stats"]]
+        if isinstance(st, list) and len(st) > sidx.get("calculation", 0):
+            calc = st[sidx["calculation"]]
+            if isinstance(calc, list) and len(calc) > cidx.get("talents", 10**6):
+                types[type(calc[cidx["talents"]]).__name__] += 1
+            else:
+                types["calc形式不明:" + type(calc).__name__] += 1
+    lines.append(f"calculation.talents の型の集計: {dict(types)}")
+    lines.append(f"解釈できなかったスロット例: {json.dumps(skipped_slots[:5], ensure_ascii=False)[:500]}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
 def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
     """1形態分の本能・超本能情報を返す（本能が無ければ None）。
       slots           : 本能スロット一覧（能力ID・最大Lv・効果値・超本能かどうか）
@@ -156,9 +192,18 @@ def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
     raw_slots = []
     if isinstance(calc, list) and len(calc) > cidx.get("talents", 10**6):
         raw_slots = calc[cidx["talents"]] or []
+    if isinstance(raw_slots, int) and TALENT_POOL and 0 <= raw_slots < len(TALENT_POOL):
+        raw_slots = TALENT_POOL[raw_slots]          # スロット一覧ごと辞書参照
+    if not isinstance(raw_slots, list):
+        raw_slots = []
     slots = []
     for sl in raw_slots:
+        if isinstance(sl, int) and not isinstance(sl, bool) and TALENT_POOL and 0 <= sl < len(TALENT_POOL):
+            sl = TALENT_POOL[sl]                    # スロット1件ごと辞書参照
+        if isinstance(sl, list) and len(sl) >= 3:   # 配列形式 [slot, max, ability, min, values, requiredLevel]
+            sl = dict(zip(SLOT_KEYS, sl))
         if not isinstance(sl, dict):
+            skipped_slots.append(sl)
             continue
         aid = sl.get("ability")
         is_super = (sl.get("requiredLevel") or 0) > 0
@@ -260,9 +305,28 @@ def build_units(data):
     cidx = {n: i for i, n in enumerate(schema[2])}
 
     # 特性の参照辞書がJSON内にあれば使う（形式が変わっても落ちないようにするための保険）
+    global TALENT_POOL
     pools = data.get("pools") or {}
-    scrape_common.TRAIT_POOL = pools.get("traits") or pools.get("trait") or data.get("traitPool") or None
+    candidates = list(pools.items()) + [(k, v) for k, v in data.items() if k not in ("rows", "pools", "schema")]
+
+    def find_pool(pred, preferred):
+        for k in preferred:
+            v = pools.get(k) or data.get(k)
+            if isinstance(v, list) and v:
+                return v
+        for _k, v in candidates:
+            if isinstance(v, list) and v and pred(v[0]):
+                return v
+        return None
+
+    scrape_common.TRAIT_POOL = find_pool(
+        lambda x: (isinstance(x, (list, tuple)) and len(x) > 1 and isinstance(x[1], str))
+        or (isinstance(x, dict) and "text" in x),
+        ("traits", "trait", "traitPool"))
+    TALENT_POOL = find_pool(lambda x: isinstance(x, dict) and "ability" in x,
+                            ("talents", "talent", "talentPool", "pcoin", "slots"))
     scrape_common.UNRESOLVED.clear()
+    skipped_slots.clear()
 
     need = ["hp", "attack", "frequency", "range", "speed", "cost", "production", "area", "start", "kb", "traits", "dps", "calculation"]  # traitModes は無くても動く
     missing = [k for k in need if k not in sidx]
@@ -406,6 +470,11 @@ def main():
         print("   詳細を trait_debug.txt に保存しました（内容を共有してもらえれば正しく解釈します）。")
     new_list = to_json_list(units)
     n, nforms, miss = sanity(new_list)
+    n_tal_total = sum(1 for u in new_list for k in ("form1", "form2", "form3", "form4") if u[k] and u[k].get("talents"))
+    if n_tal_total == 0:
+        write_structure_debug(data)
+        print("⚠ 本能が1件も取得できませんでした。データ構造の要約を talent_debug.txt に保存しました。")
+        print("   この内容を共有してもらえれば、新しい形式に合わせて修正します。")
     rep = talent_report(only_unknown=not args.talent_report)
     if rep:
         with open("talent_report.txt", "w", encoding="utf-8") as f:
