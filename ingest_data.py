@@ -346,6 +346,13 @@ def build_form(stats, sidx, cidx):
 
     abilities, resist = convert_traits(stats[sidx["traits"]], enemy=False)
     talents = parse_talents(stats, sidx, cidx, abilities, resist)
+
+    # 攻撃タイミングの内訳（攻撃間隔短縮の本能の計算に必要）。
+    #   攻撃頻度 = 攻撃発生(最後の攻撃) + max(後隙, 2×攻撃間隔 − 1)  ← 全形態で成立するか取得時に検証する
+    def calc_get(key):
+        if isinstance(calc, list) and key in cidx and len(calc) > cidx[key]:
+            return calc[cidx[key]]
+        return None
     form = {
         "hp": to_str_num(hp), "atk": to_str_num(atk),
         "dps": calc_dps(atk, freq, stats[sidx["dps"]]),
@@ -359,6 +366,9 @@ def build_form(stats, sidx, cidx):
         "kb": to_str_num(stats[sidx["kb"]]),
         "abilities": abilities,
         "resist": resist,
+        "atk_interval": to_str_num(calc_get("attackInterval")),   # 攻撃間隔(tba)
+        "backswing": to_str_num(calc_get("backswing")),           # 後隙
+        "atk_start_last": to_str_num(calc_get("lastAttackStart")),  # 最後の攻撃の攻撃発生
     }
     if talents:
         form["talents"] = talents
@@ -500,6 +510,27 @@ def sanity(new_list):
     collabo = sum(1 for u in new_list if u["is_collabo"])
     print(f"キャラ数 {len(new_list)} / 形態数 {len(forms)} / レアリティあり {rar} / コラボ {collabo} / 特性あり形態 {with_ab}")
     print("未取得(---)の件数:", {k: v for k, v in miss.items() if v} or "なし")
+    ok_t = bad_t = 0
+    bad_samples = []
+    for u in new_list:
+        for fk in ("form1", "form2", "form3", "form4"):
+            f = u[fk]
+            if not f:
+                continue
+            try:
+                tba, back, fore, freq = (int(f["atk_interval"]), int(f["backswing"]),
+                                         int(f["atk_start_last"]), int(f["atk_freq"]))
+            except (TypeError, ValueError):
+                continue
+            if fore + max(back, 2 * tba - 1) == freq:
+                ok_t += 1
+            else:
+                bad_t += 1
+                if len(bad_samples) < 3:
+                    bad_samples.append(f"{u['name'][-18:]} {fk}: 頻度{freq} ≠ 発生{fore}+max(後隙{back}, 2×間隔{tba}−1)")
+    print(f"攻撃頻度の内訳チェック: 一致 {ok_t} / 不一致 {bad_t}")
+    for b in bad_samples:
+        print("   不一致例:", b)
     n_tal = sum(1 for f in forms if f.get("talents"))
     n_sup = sum(1 for f in forms if f.get("talents") and f["talents"]["has_super"])
     print(f"本能あり形態 {n_tal} / うち超本能あり {n_sup}")

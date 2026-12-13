@@ -179,6 +179,16 @@
   .tag-talent{ background:#fbeccc; border-color:#d9b25e; color:#6b4a00; }
   .tag-talent.tag-super{ background:#f6d6e4; border-color:#d98aae; color:#7a1f4a; }
   .f-note{ font-size:11px; color:#666; margin:2px 0 6px; }
+  .allab-stage{ font-size:.78em; color:#9aa5bc; margin:2px 0 6px; }
+  .allab-table{ border-collapse:collapse; font-family:var(--mono); font-size:.8em; margin-bottom:8px; }
+  .allab-table th, .allab-table td{ border:1px solid #3c4a68; padding:3px 10px; text-align:right; }
+  .allab-table th:first-child, .allab-table td:first-child{ text-align:left; }
+  .allab-table td.is-boosted{ color:var(--mustard); font-weight:700; }
+  .allab-sub{ font-size:.75em; color:var(--mustard); margin:8px 0 3px; font-family:var(--mono); }
+  .allab-list{ margin:0; padding-left:18px; font-size:.8em; line-height:1.7; }
+  .allab-replaced{ color:#7d879c; text-decoration:line-through; }
+  .allab-note{ font-size:.72em; color:#e0a060; margin-bottom:6px; }
+  .allab-tags .tag{ margin-right:4px; }
   .talent-ctl{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 8px; }
   .talent-row{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:5px 6px; border:1px solid #3c4a68; border-radius:4px; margin-bottom:5px; background:rgba(255,255,255,.04); }
   .talent-row.is-on{ border-color:var(--mustard); background:rgba(212,160,23,.12); }
@@ -808,10 +818,35 @@ function computeTalentEffects(panel, state) {
       }
     }
   });
-  if (eff.freq0 !== null && freqCut > 0) eff.freq1 = Math.max(1, eff.freq0 * (1 - freqCut / 100));
+  // 攻撃間隔短縮: ゲームの式  攻撃頻度 = 攻撃発生 + max(後隙, 2×攻撃間隔 − 1)  のうち「攻撃間隔」だけを短縮する
+  //（攻撃発生・後隙は短縮されない。攻撃発生の長いキャラでは頻度があまり縮まらない）
+  const tm = panel.timing;
+  eff.tba0 = tm ? tm.tba : null; eff.tba1 = eff.tba0;
+  eff.back = tm ? tm.back : null; eff.fore = tm ? tm.fore : null;
+  eff.timingApprox = false;
+  if (eff.freq0 !== null && freqCut > 0) {
+    if (tm && tm.ok) {
+      eff.tba1 = Math.floor(tm.tba * (1 - freqCut / 100) + 1e-9);
+      eff.freq1 = Math.min(eff.freq0, tm.fore + Math.max(tm.back, 2 * eff.tba1 - 1));
+    } else {                                               // 内訳が使えない形態の保険: 攻撃発生を除いた部分を短縮
+      const st0 = panel.start || 0;
+      eff.freq1 = Math.max(1, st0 + (eff.freq0 - st0) * (1 - freqCut / 100));
+      eff.timingApprox = true;
+    }
+  }
   if (eff.rec0 !== null && recCut > 0) eff.rec1 = Math.max(60, eff.rec0 - recCut);
   if (eff.rec1 !== null && eff.recEvenPct > 0) eff.recEven = eff.rec1 * (1 - eff.recEvenPct / 100);
   eff.stage = hasSuperSpecial ? 'full' : (hasNormalSpecial ? 'normal' : 'base');
+  // 全能力表示で使う「特性テキストの段階」: ステータスだけを変える本能以外を1つでもONにすると、その段階の一覧に切り替える
+  const STAT_ONLY_IDS = [25, 26, 27, 31, 32, 61, 71, 72, 73];
+  let tn = false, ts = false;
+  panel.slots.forEach(function(s, i) {
+    const st = state[i];
+    if (!st || !st.on || STAT_ONLY_IDS.indexOf(s.id) >= 0) return;
+    if (s.super) ts = true; else tn = true;
+  });
+  eff.textStage = ts ? 'full' : (tn ? 'normal' : 'base');
+  eff.range = panel.range; eff.kb = panel.kb; eff.start0 = panel.start;
   return eff;
 }
 // ==== TALENT CALC END ====
@@ -837,20 +872,34 @@ function getEvTraits(id) {
 
 function fmtParam(label, unit, val) {
   if (!label || label.indexOf('未使用') >= 0) return '';
-  const base = label.replace(/[%％]$/, '');
-  const u = (unit === '%' || unit === 'F' || unit === 'Lv' || unit === '秒') ? unit : '';
+  let base = label.replace(/[%％]$/, '');
+  if (base.indexOf('÷4') >= 0) { base = base.replace(/（÷4で実値）/, ''); val = val / 4; }   // 烈波の位置・幅は÷4が実際の値
+  let u = (unit === '%' || unit === 'F' || unit === 'Lv' || unit === '秒') ? unit : '';
+  if (u && base.slice(-u.length) === u) u = '';                                           // 「烈波Lv」+「Lv」の重複を避ける
   return base + ' ' + val + u;
 }
 
 function talentDescText(slot, lv) {
   if (slot.noValue) return '数値なし（効果のみ）';
   const v = talentValues(slot, lv);
+  // 読みやすさのため、体力・攻撃力・コスト・再生産などは「実際にどう変わるか」で表示する
+  switch (slot.id) {
+    case 31: return '基本攻撃力 +' + v[0] + '%';
+    case 32: case 71: return '基本体力 +' + v[0] + '%';
+    case 61: return '攻撃間隔 −' + v[0] + '%';
+    case 25: return '生産コスト −' + (v[0] * 1.5);
+    case 26: return '再生産 −' + v[0] + 'F（' + (v[0] / 30).toFixed(2) + '秒）';
+    case 27: return '移動速度 +' + v[0];
+    case 72: return '偶数番目の再生産時間 −' + v[0] + '%';
+  }
   const parts = [];
   if (slot.labels) {
     slot.labels.forEach(function(lab, k) {
       const t = fmtParam(lab, slot.units ? slot.units[k] : '', v[k]);
       if (t) parts.push(t);
     });
+  } else if (slot.max.every(function(x) { return x === 0; })) {
+    return '効果のみ（数値なし）';
   } else {
     parts.push('効果値 ' + v.filter(function(x, k) { return x !== 0 || k === 0; }).join(' / ') + '（意味は未登録）');
   }
@@ -992,6 +1041,91 @@ function talentExtraHtml(eff) {
   return html;
 }
 
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// 本能・超本能の解放に連動して変わる「全能力」表示（ステータス表＋特性・耐性・対象属性＋解放中の本能の効果）
+function renderAllAbilities() {
+  const area = document.getElementById('allAbilityArea');
+  if (!area) return;
+  const p = getPanel(activeDetailId);
+  if (!p) { area.innerHTML = ''; return; }
+  const eff = currentTalentEffects();
+  const stageName = { base: '初期状態', normal: '本能解放後', full: '超本能解放後' }[eff.textStage];
+  const st = p.stages[eff.textStage], base = p.stages.base, normal = p.stages.normal;
+
+  const hp0 = readStat(activeDetailId, 'hp'), atk0 = readStat(activeDetailId, 'atk'), dps0 = readStat(activeDetailId, 'dps');
+  const atkM = 1 + eff.atkPct / 100, hpM = 1 + eff.hpPct / 100;
+  const fr = (eff.freq0 && eff.freq1) ? eff.freq0 / eff.freq1 : 1;
+  const rows = [
+    ['体力', hp0, hp0 !== null ? hp0 * hpM : null, 0],
+    ['攻撃力', atk0, atk0 !== null ? atk0 * atkM : null, 0],
+    ['DPS', dps0, dps0 !== null ? dps0 * atkM * fr : null, 0],
+    ['攻撃頻度(F)', eff.freq0, eff.freq1, 1],
+    ['攻撃発生(F)', eff.start0, eff.start0, 0],
+    ['攻撃間隔(F)', eff.tba0, eff.tba1, 0],
+    ['後隙(F)', eff.back, eff.back, 0],
+    ['射程', eff.range, eff.range, 0],
+    ['移動速度', eff.speed0, eff.speed1, 0],
+    ['ノックバック', eff.kb, eff.kb, 0],
+    ['コスト', eff.cost0, eff.cost1, 0],
+    ['再生産(F)', eff.rec0, eff.rec1, 1],
+  ];
+  if (eff.recEven !== null) rows.push(['偶数番目の再生産(F)', eff.rec1, eff.recEven, 1]);
+  const fmt = function(v, d) {
+    if (v === null || v === undefined) return '---';
+    return Number(v).toLocaleString(undefined, { maximumFractionDigits: d || 0 });
+  };
+  let h = '<div class="trait-section allab"><h3>全能力（本能・超本能の解放に連動）</h3>';
+  h += '<div class="allab-stage">特性の表示段階: <b>' + stageName + '</b>（特性の文言は最大Lv時の表記）</div>';
+  h += '<table class="allab-table"><thead><tr><th>項目</th><th>初期</th><th>現在</th></tr></thead><tbody>';
+  rows.forEach(function(r) {
+    if (r[1] === null && r[2] === null) return;
+    const changed = r[1] !== null && r[2] !== null && Math.abs(r[1] - r[2]) > 1e-9;
+    h += '<tr><td>' + r[0] + '</td><td>' + fmt(r[1], r[3]) + '</td><td class="' + (changed ? 'is-boosted' : '') + '">' + fmt(r[2], r[3]) + '</td></tr>';
+  });
+  h += '</tbody></table>';
+  if (eff.timingApprox) h += '<div class="allab-note">※ この形態は攻撃頻度の内訳が使えないため、攻撃発生を除いた部分を短縮して近似しています。</div>';
+
+  const badge = function(line, kind) {
+    if (base[kind].indexOf(line) >= 0) return '';
+    if (eff.textStage === 'full' && normal[kind].indexOf(line) < 0) return '<span class="tag tag-talent tag-super">超本能</span> ';
+    return '<span class="tag tag-talent">本能</span> ';
+  };
+  const lines = function(title, kind) {
+    const cur = st[kind], old = base[kind];
+    if (cur.length === 0 && old.length === 0) return '';
+    let o = '<div class="allab-sub">' + title + '</div><ul class="allab-list">';
+    cur.forEach(function(l) { o += '<li>' + badge(l, kind) + escHtml(l) + '</li>'; });
+    old.forEach(function(l) { if (cur.indexOf(l) < 0) o += '<li class="allab-replaced">' + escHtml(l) + '（強化前）</li>'; });
+    return o + '</ul>';
+  };
+  h += lines('特性', 'abilities');
+  h += lines('耐性', 'resist');
+  if (st.attrs.length > 0) {
+    h += '<div class="allab-sub">対応属性</div><div class="allab-tags">';
+    st.attrs.forEach(function(a) {
+      const isNew = base.attrs.indexOf(a) < 0;
+      h += '<span class="tag' + (isNew ? ' tag-talent' : '') + '">' + escHtml(a) + '</span> ';
+    });
+    h += '</div>';
+  }
+  const on = p.slots.map(function(s, i) { return { s: s, i: i }; }).filter(function(x) { return talentState[x.i] && talentState[x.i].on; });
+  if (on.length > 0) {
+    h += '<div class="allab-sub">解放中の本能の効果（Lv反映）</div><ul class="allab-list">';
+    on.forEach(function(x) {
+      const lvTxt = x.s.maxLv > 1 ? ' Lv' + talentState[x.i].lv : '';
+      h += '<li>' + (x.s.super ? '<span class="tag tag-talent tag-super">超本能</span> ' : '<span class="tag tag-talent">本能</span> ') +
+           escHtml(x.s.name + lvTxt) + '：' + escHtml(talentDescText(x.s, talentState[x.i].lv)) + '</li>';
+    });
+    h += '</ul>';
+  }
+  area.innerHTML = h + '</div>';
+}
+
 function showDetail(id, event) {
   if (event && event.target.closest('input, a, .mult-box')) return;
 
@@ -1028,6 +1162,7 @@ function showDetail(id, event) {
   html += '<div id="talentArea"></div>';
   html += '<div id="specialTraitArea"></div>';
   html += '<div id="evTraitArea"></div>';
+  html += '<div id="allAbilityArea"></div>';
 
   document.getElementById('detailContent').innerHTML = html;
   talentState = {};
@@ -1170,6 +1305,7 @@ function renderTraitResults() {
   if (activeDetailId === null) return;
   const area = document.getElementById('detailStatsArea');
   if (!area) return;
+  renderAllAbilities();
 
   let baseHp = readStat(activeDetailId, 'hp');
   let baseAtk = readStat(activeDetailId, 'atk');

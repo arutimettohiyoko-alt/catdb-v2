@@ -546,12 +546,35 @@ def talent_stat_ids(f, basis):
     return {s['id'] for s in t['slots']}
 
 
+def _join_pairs(lst):
+    """['無効', '（波動）'] のペアを '無効（波動）' にまとめた表示用リスト"""
+    out, i = [], 0
+    lst = list(lst or [])
+    while i < len(lst):
+        if lst[i] == '無効' and i + 1 < len(lst) and lst[i + 1].startswith('（'):
+            out.append('無効' + lst[i + 1])
+            i += 2
+        else:
+            out.append(lst[i])
+            i += 1
+    return out
+
+
+def _to_int(v):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
 def build_panel(f):
     """下部パネル用の本能データ。一覧の「特性の判定に使う状態」に関係なく、常に初期状態を基準に作る。
     ・slots   : 本能スロット（Lv補間に必要な min / max と、意味づけ）
     ・special : 本能の段階(base/normal/full)ごとの「特性オン/オフ」ボタン一覧
     ・ev      : 初期状態の期待値ベース特性（波動・烈波など）。本能の分はJS側でスロットから加算する
-    ・freq / cost / recharge / speed : 本能で変わる基礎値
+    ・stages  : 段階ごとの全能力（特性テキスト・耐性・対象属性・無効）
+    ・timing  : 攻撃間隔短縮の計算に使う内訳（攻撃頻度 = 攻撃発生 + max(後隙, 2×攻撃間隔 − 1)）
+    ・freq / cost / recharge / speed / range / kb / start : 本能で変わる・表示に使う基礎値
     """
     t = (f or {}).get('talents')
     if not t or not t.get('slots'):
@@ -559,12 +582,24 @@ def build_panel(f):
     base_ab, base_rs = f.get('abilities', []), f.get('resist', [])
     n_ab = t.get('abilities_normal', base_ab)
     f_ab = t.get('abilities_full', n_ab)
+    n_rs = t.get('resist_normal', base_rs)
+    f_rs = t.get('resist_full', n_rs)
+    attr_label = {kid: label for kid, label, _t in ATTRIBUTE_KEYWORDS}
+    imm_label = {kid: label for kid, label, _t, _m in IMMUNITY_KEYWORDS}
+
+    stage_src = {'base': (base_ab, base_rs), 'normal': (n_ab, n_rs), 'full': (f_ab, f_rs)}
+    special, stages = {}, {}
+    for name, (ab, rs) in stage_src.items():
+        an = _analysis(ab, rs)
+        special[name] = compute_special_traits(an['inflict'])
+        stages[name] = {
+            'abilities': _join_pairs(ab),
+            'resist': list(rs or []),
+            'attrs': [attr_label[k] for k in ATTR_IDS if k in an['attrs'] and k in attr_label],
+            'imm': [imm_label[k] for k in sorted(an['imm']) if k in imm_label],
+        }
     base_an = _analysis(base_ab, base_rs)
-    special = {
-        'base': compute_special_traits(base_an['inflict']),
-        'normal': compute_special_traits(_analysis(n_ab, base_rs)['inflict']),
-        'full': compute_special_traits(_analysis(f_ab, base_rs)['inflict']),
-    }
+
     slots = []
     for i, s in enumerate(t['slots']):
         slots.append({
@@ -575,10 +610,19 @@ def build_panel(f):
             'mode': s.get('mode'), 'labels': s.get('labels'), 'units': s.get('units'),
             'noValue': bool(s.get('no_value')),
         })
+
+    freq = _to_int(f.get('atk_freq'))
+    tba, back, fore = _to_int(f.get('atk_interval')), _to_int(f.get('backswing')), _to_int(f.get('atk_start_last'))
+    timing = None
+    if None not in (tba, back, fore):
+        timing = {'tba': tba, 'back': back, 'fore': fore,
+                  'ok': freq is not None and fore + max(back, 2 * tba - 1) == freq}
     return {
-        'slots': slots, 'special': special, 'ev': compute_ev_traits(base_an['inflict']),
-        'freq': to_float(f.get('atk_freq')), 'cost': to_float(f.get('cost')),
-        'recharge': to_float(f.get('recharge')), 'speed': to_float(f.get('speed')),
+        'slots': slots, 'special': special, 'stages': stages, 'timing': timing,
+        'ev': compute_ev_traits(base_an['inflict']),
+        'freq': to_float(f.get('atk_freq')), 'start': to_float(f.get('atk_start')),
+        'cost': to_float(f.get('cost')), 'recharge': to_float(f.get('recharge')),
+        'speed': to_float(f.get('speed')), 'range': to_float(f.get('range')), 'kb': to_float(f.get('kb')),
     }
 
 
