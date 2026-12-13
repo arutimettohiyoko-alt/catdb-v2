@@ -306,6 +306,10 @@ def build_units(data):
 
     # 特性の参照辞書がJSON内にあれば使う（形式が変わっても落ちないようにするための保険）
     global TALENT_POOL
+    talent_obs.clear()
+    slot_kw_total.clear()
+    slot_total[0] = 0
+    unknown_talent_ids.clear()
     pools = data.get("pools") or {}
     candidates = list(pools.items()) + [(k, v) for k, v in data.items() if k not in ("rows", "pools", "schema")]
 
@@ -438,25 +442,49 @@ def sanity(new_list):
     return len(new_list), len(forms), miss
 
 
+def json_has_talents(path):
+    """既存JSONに本能データが1件でも入っているか。"""
+    if not os.path.exists(path):
+        return False
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:  # noqa: BLE001
+        return False
+    return any(u.get(k) and u[k].get("talents") for u in d for k in ("form1", "form2", "form3", "form4"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true", help="保存せず、既存JSONとの差分だけ確認")
     ap.add_argument("--dump", action="store_true", help="取得HTMLを debug_unit_list.html に保存")
+    ap.add_argument("--force", action="store_true", help="本能が取れなくても既存の本能入りJSONを上書きする")
     ap.add_argument("--talent-report", action="store_true", help="本能IDの診断レポートを talent_report.txt に出力（全ID対象）")
     args = ap.parse_args()
 
     print("味方データ取得中（一覧ページ1枚・数MBあります）...")
-    html = fetch_html(LIST_URL, dump_path="debug_unit_list.html" if args.dump else None)
-    data = extract_json_script(html, MARKER)
-    if not data or "rows" not in data:
-        with open("debug_unit_list.html", "w", encoding="utf-8") as f:
-            f.write(html)
-        print(f"❌ 埋め込みJSON（{MARKER}）が見つかりません。サイト構造が変わった可能性があります。")
-        print("   debug_unit_list.html を保存しました。probe_site.py の結果と一緒に共有してください。")
-        sys.exit(1)
-    print(f"JSON読み込みOK: format={data.get('format')} / 行数={len(data['rows'])}")
-
-    units, skipped = build_units(data)
+    # サイト側のデータが毎回同じとは限らない（本能が入っていない版が返ることがある）ため、
+    # 本能が1件も取れなかった場合は最大3回まで取り直す。
+    MAX_TRIES = 3
+    for attempt in range(1, MAX_TRIES + 1):
+        html = fetch_html(LIST_URL, dump_path="debug_unit_list.html" if args.dump else None)
+        data = extract_json_script(html, MARKER)
+        if not data or "rows" not in data:
+            with open("debug_unit_list.html", "w", encoding="utf-8") as f:
+                f.write(html)
+            print(f"❌ 埋め込みJSON（{MARKER}）が見つかりません。サイト構造が変わった可能性があります。")
+            print("   debug_unit_list.html を保存しました。probe_site.py の結果と一緒に共有してください。")
+            sys.exit(1)
+        units, skipped = build_units(data)
+        n_tal = sum(1 for u in units.values() for f in u["forms"].values() if f.get("talents"))
+        print(f"[{attempt}回目] format={data.get('format')} origin={data.get('origin')} 行数={len(data['rows'])} "
+              f"HTML={len(html):,}文字 本能あり形態={n_tal}")
+        if n_tal > 0:
+            break
+        if attempt < MAX_TRIES:
+            print("   本能が取れなかったため、少し待って取り直します...")
+            import time
+            time.sleep(5)
     print(f"ステータスなしでスキップした行: {skipped}")
     if scrape_common.UNRESOLVED:
         n_un = len(scrape_common.UNRESOLVED)
@@ -484,6 +512,12 @@ def main():
 
     if n < 500 or miss["hp"] or miss["atk"]:
         print("❌ 取得結果が不自然なため保存しませんでした。上のレポートを共有してください。")
+        sys.exit(1)
+    if n_tal_total == 0 and not args.force and json_has_talents(JSON_FILE):
+        print("❌ 今回のデータには本能が含まれていないため、本能入りの現在のJSONを守るために保存しませんでした。")
+        print("   しばらくしてから再実行してください（どうしても上書きする場合は --force）。")
+        if os.path.exists(JSON_FILE + ".bak"):
+            print(f"   ※ {JSON_FILE}.bak にも本能が入っているか確認してください。")
         sys.exit(1)
     if args.verify:
         print("--verify のため保存しません。")
