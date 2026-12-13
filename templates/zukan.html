@@ -179,6 +179,14 @@
   .tag-talent{ background:#fbeccc; border-color:#d9b25e; color:#6b4a00; }
   .tag-talent.tag-super{ background:#f6d6e4; border-color:#d98aae; color:#7a1f4a; }
   .f-note{ font-size:11px; color:#666; margin:2px 0 6px; }
+  .talent-ctl{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 8px; }
+  .talent-row{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:5px 6px; border:1px solid #3c4a68; border-radius:4px; margin-bottom:5px; background:rgba(255,255,255,.04); }
+  .talent-row.is-on{ border-color:var(--mustard); background:rgba(212,160,23,.12); }
+  .talent-row label{ cursor:pointer; font-weight:600; }
+  .talent-row input[type=number]{ width:52px; padding:2px 4px; font-family:var(--mono); }
+  .talent-desc{ font-family:var(--mono); font-size:.74em; color:#9aa5bc; flex-basis:100%; }
+  .talent-applied{ font-size:.75em; color:var(--mustard); margin:2px 0 6px; font-family:var(--mono); }
+  .detail-extra{ margin-top:6px; }
   .talent-line{ font-size:11px; color:#555; margin-top:3px; line-height:1.6; }
   .num{ font-family:var(--mono); font-weight:600; }
   .col-ability{ text-align:left; max-width:280px; font-size:.78em; color:var(--ink-soft); line-height:1.5; }
@@ -689,6 +697,8 @@ document.addEventListener('DOMContentLoaded', initLevelControls);
 <script>
 const SPECIAL_TRAITS = {{ special_traits_json|safe }};
 const EV_TRAITS = {{ ev_traits_json|safe }};
+const PANEL_DATA = {{ panel_json|safe }};   // 本能を持つキャラの下部パネル用データ（一覧の表示状態に依存しない）
+let talentState = {};   // スロット番号 -> {on: bool, lv: number}
 let activeDetailId = null;
 let activeTraitIds = new Set();
 let activeEvTraitIds = new Set();
@@ -702,10 +712,291 @@ function readStat(id, key) {
 
 
 
+// ==== TALENT CALC BEGIN（計算だけの部分。画面に依存しない） ====
+// Lv間の値の丸め方。サイトのデータにはLv1と最大Lvの2点しか無いため線形補間する（丸めはゲーム内表示で要確認）
+const TALENT_ROUND = 'floor';
+// 解放すると「めっぽう強い」等の特性ボタンの一覧（対象属性を含む）が変わる本能ID
+const SPECIAL_AFFECT_IDS = [5, 6, 7, 14, 33, 34, 35, 36, 37, 38, 39, 40, 41, 57, 63, 64, 66];
+// 期待値ベース特性（波動・烈波など）を生む／強化する本能ID -> 特性の定義
+const EV_TALENT = {
+  17: { id: 'wave_dmg', label: '波動', atkMult: 2, dpsCoef: 1 },
+  62: { id: 'mini_wave_dmg', label: '小波動', atkMult: 1.2, dpsCoef: 0.2 },
+  56: { id: 'surge_dmg', label: '烈波', lv: true, appliedTag: '烈波（全弾ヒット）' },
+  65: { id: 'mini_surge_dmg', label: '小烈波', lv: true, mini: true, appliedTag: '小烈波（全弾ヒット）' },
+  67: { id: 'blast_dmg', label: '爆波', atkMult: 2, dpsCoef: 1 },
+  13: { id: 'crit', label: 'クリティカル', atkMult: 2, dpsCoef: 1 },
+  50: { id: 'konshin', label: '渾身の一撃', konshin: true },
+};
+
+function talentValues(slot, lv) {
+  const n = slot.maxLv || 1;
+  const L = Math.min(Math.max(parseInt(lv, 10) || 1, 1), n);
+  return slot.min.map(function(mn, k) {
+    const mx = slot.max[k];
+    if (n <= 1) return mx;
+    const raw = mn + (mx - mn) * (L - 1) / (n - 1);
+    return TALENT_ROUND === 'round' ? Math.round(raw) : Math.floor(raw + 1e-9);
+  });
+}
+
+function evFromTalent(def, prob, v) {
+  const pct = Math.round(Math.min(1, prob) * 100);
+  const t = { id: def.id, label: def.label, kind: 'prob', prob: Math.min(1, prob) };
+  if (def.konshin) {
+    const mult = 1 + v[1] / 100;                       // 追加ダメージ200% -> 総倍率x3
+    t.atkMult = mult; t.dpsCoef = mult - 1;
+    t.display = pct + '％の確率で渾身の一撃';
+  } else if (def.lv) {
+    const lv = v[1];
+    t.atkMult = def.mini ? 1 + lv / 5 : 1 + lv;
+    t.dpsCoef = def.mini ? lv / 5 : lv;
+    t.display = (def.mini ? '小烈波Lv' : '烈波Lv') + lv + ' ' + pct + '%';
+    t.appliedTag = def.appliedTag;
+  } else {
+    t.atkMult = def.atkMult; t.dpsCoef = def.dpsCoef;
+    t.display = def.id === 'crit' ? pct + '％の確率でクリティカル' : def.label + ' ' + pct + '%';
+  }
+  return t;
+}
+
+// 本能のON/OFF・Lvから、ステータスや期待値特性への影響をまとめて計算する
+function computeTalentEffects(panel, state) {
+  const eff = {
+    hpPct: 0, atkPct: 0,
+    freq0: panel.freq, freq1: panel.freq,
+    cost0: panel.cost, cost1: panel.cost,
+    rec0: panel.recharge, rec1: panel.recharge, recEvenPct: 0, recEven: null,
+    speed0: panel.speed, speed1: panel.speed,
+    ev: panel.ev.map(function(t) { return Object.assign({}, t); }),
+    stage: 'base', applied: [],
+  };
+  let freqCut = 0, recCut = 0, hasNormalSpecial = false, hasSuperSpecial = false;
+  panel.slots.forEach(function(s, i) {
+    const st = state[i];
+    if (!st || !st.on) return;
+    const v = talentValues(s, st.lv);
+    eff.applied.push(s.name + (s.maxLv > 1 ? ' Lv' + st.lv : ''));
+    if (SPECIAL_AFFECT_IDS.indexOf(s.id) >= 0) { if (s.super) hasSuperSpecial = true; else hasNormalSpecial = true; }
+    switch (s.id) {
+      case 31: eff.atkPct += v[0]; break;                      // 基本攻撃力アップ
+      case 32: case 71: eff.hpPct += v[0]; break;              // 基本体力アップ / 体力アップ＋（加算）
+      case 61: freqCut += v[0]; break;                         // 攻撃間隔短縮（攻撃頻度から減らす）
+      case 25: if (eff.cost0 !== null) eff.cost1 = Math.max(0, eff.cost1 - v[0] * 1.5); break;   // コスト割引（表示コストは基本値×1.5）
+      case 26: recCut += v[0]; break;                          // 再生産短縮（フレーム）
+      case 27: if (eff.speed0 !== null) eff.speed1 += v[0]; break;
+      case 72: eff.recEvenPct = Math.max(eff.recEvenPct, v[0]); break;
+      case 10: {                                               // 体力低下時の攻撃力上昇
+        const mult = 1 + v[1] / 100;
+        const idx = eff.ev.findIndex(function(t) { return t.id === 'atk_up_low_hp'; });
+        const t = { id: 'atk_up_low_hp', label: '攻撃力上昇', kind: 'flat', atkMult: mult,
+                    display: '体力' + (100 - v[0]) + '％以下で攻撃力' + mult + '倍' };
+        if (idx >= 0) eff.ev[idx] = t; else eff.ev.unshift(t);
+        break;
+      }
+      default: {
+        const def = EV_TALENT[s.id];
+        if (!def) break;
+        const idx = eff.ev.findIndex(function(t) { return t.id === def.id; });
+        if (idx >= 0 && s.mode === 'chance_up') {              // 既存の確率を強化
+          const old = eff.ev[idx];
+          old.prob = Math.min(1, old.prob + v[0] / 100);
+          old.display = old.display.replace(/\d+(?=[％%])/, String(Math.round(old.prob * 100)));
+        } else {                                               // 新しく追加（既にあれば置き換え）
+          const t = evFromTalent(def, v[0] / 100, v);
+          if (idx >= 0) eff.ev[idx] = t; else eff.ev.push(t);
+        }
+      }
+    }
+  });
+  if (eff.freq0 !== null && freqCut > 0) eff.freq1 = Math.max(1, eff.freq0 * (1 - freqCut / 100));
+  if (eff.rec0 !== null && recCut > 0) eff.rec1 = Math.max(60, eff.rec0 - recCut);
+  if (eff.rec1 !== null && eff.recEvenPct > 0) eff.recEven = eff.rec1 * (1 - eff.recEvenPct / 100);
+  eff.stage = hasSuperSpecial ? 'full' : (hasNormalSpecial ? 'normal' : 'base');
+  return eff;
+}
+// ==== TALENT CALC END ====
+
+function getPanel(id) { return PANEL_DATA[String(id)] || null; }
+
+function currentTalentEffects() {
+  const p = getPanel(activeDetailId);
+  return p ? computeTalentEffects(p, talentState) : null;
+}
+
+function getSpecialTraits(id) {
+  const p = getPanel(id);
+  if (p) return p.special[currentTalentEffects().stage] || [];
+  return SPECIAL_TRAITS[String(id)] || [];
+}
+
+function getEvTraits(id) {
+  const p = getPanel(id);
+  if (p) return currentTalentEffects().ev;
+  return EV_TRAITS[String(id)] || [];
+}
+
+function fmtParam(label, unit, val) {
+  if (!label || label.indexOf('未使用') >= 0) return '';
+  const base = label.replace(/[%％]$/, '');
+  const u = (unit === '%' || unit === 'F' || unit === 'Lv' || unit === '秒') ? unit : '';
+  return base + ' ' + val + u;
+}
+
+function talentDescText(slot, lv) {
+  if (slot.noValue) return '数値なし（効果のみ）';
+  const v = talentValues(slot, lv);
+  const parts = [];
+  if (slot.labels) {
+    slot.labels.forEach(function(lab, k) {
+      const t = fmtParam(lab, slot.units ? slot.units[k] : '', v[k]);
+      if (t) parts.push(t);
+    });
+  } else {
+    parts.push('効果値 ' + v.filter(function(x, k) { return x !== 0 || k === 0; }).join(' / ') + '（意味は未登録）');
+  }
+  return parts.join(' ／ ');
+}
+
+function renderTalentArea() {
+  const area = document.getElementById('talentArea');
+  const p = getPanel(activeDetailId);
+  if (!area) return;
+  if (!p) { area.innerHTML = ''; return; }
+  let h = '<div class="trait-section"><h3>本能・超本能（ONで体力・攻撃力・DPS・特性に反映）</h3>';
+  h += '<div class="talent-ctl">';
+  h += '<button type="button" class="trait-btn" onclick="talentPreset(\'normal\')">本能すべて最大</button>';
+  h += '<button type="button" class="trait-btn" onclick="talentPreset(\'all\')">超本能も最大</button>';
+  h += '<button type="button" class="trait-btn" onclick="talentPreset(\'off\')">すべて解除</button>';
+  h += '</div><div id="talentApplied" class="talent-applied"></div>';
+  p.slots.forEach(function(s, i) {
+    h += '<div class="talent-row" id="talrow-' + i + '">';
+    h += '<label><input type="checkbox" id="talon-' + i + '" onchange="onTalentToggle(' + i + ')"> ';
+    if (s.super) h += '<span class="tag tag-talent tag-super">超</span> ';
+    h += s.name + '</label>';
+    if (!s.noValue && s.maxLv > 1) {
+      h += '<span>Lv <input type="number" id="tallv-' + i + '" min="1" max="' + s.maxLv + '" value="' + s.maxLv + '" oninput="onTalentLv(' + i + ')"> / ' + s.maxLv + '</span>';
+    }
+    h += '<div class="talent-desc" id="taldesc-' + i + '"></div></div>';
+  });
+  h += '</div>';
+  area.innerHTML = h;
+  p.slots.forEach(function(s, i) { updateTalentRow(i); });
+}
+
+function updateTalentRow(i) {
+  const p = getPanel(activeDetailId);
+  if (!p) return;
+  const s = p.slots[i];
+  const st = talentState[i] || { on: false, lv: s.maxLv };
+  const row = document.getElementById('talrow-' + i);
+  const cb = document.getElementById('talon-' + i);
+  const lvEl = document.getElementById('tallv-' + i);
+  if (row) row.classList.toggle('is-on', !!st.on);
+  if (cb) cb.checked = !!st.on;
+  if (lvEl && document.activeElement !== lvEl) lvEl.value = st.lv;
+  const d = document.getElementById('taldesc-' + i);
+  if (d) d.textContent = talentDescText(s, st.lv);
+}
+
+function talentAfterChange() {
+  const eff = currentTalentEffects();
+  const el = document.getElementById('talentApplied');
+  if (el) el.textContent = eff && eff.applied.length ? '適用中: ' + eff.applied.join('、') : '適用中の本能はありません';
+  renderTraitSections();
+  renderTraitResults();
+}
+
+function onTalentToggle(i) {
+  const p = getPanel(activeDetailId);
+  const s = p.slots[i];
+  const cur = talentState[i] || { on: false, lv: s.maxLv };
+  cur.on = document.getElementById('talon-' + i).checked;
+  talentState[i] = cur;
+  updateTalentRow(i);
+  talentAfterChange();
+}
+
+function onTalentLv(i) {
+  const p = getPanel(activeDetailId);
+  const s = p.slots[i];
+  const lvEl = document.getElementById('tallv-' + i);
+  let v = parseInt(lvEl.value, 10);
+  if (isNaN(v)) return;   // 入力途中は何もしない
+  v = Math.min(Math.max(v, 1), s.maxLv);
+  const cur = talentState[i] || { on: false, lv: s.maxLv };
+  cur.lv = v;
+  talentState[i] = cur;
+  updateTalentRow(i);
+  talentAfterChange();
+}
+
+function talentPreset(kind) {
+  const p = getPanel(activeDetailId);
+  if (!p) return;
+  p.slots.forEach(function(s, i) {
+    const on = kind === 'off' ? false : (kind === 'all' ? true : !s.super);
+    talentState[i] = { on: on, lv: s.maxLv };
+    updateTalentRow(i);
+  });
+  talentAfterChange();
+}
+
+// 特性ボタン（めっぽう強い等／期待値ベース）を、現在の本能の状態に合わせて作り直す
+function renderTraitSections() {
+  if (activeDetailId === null) return;
+  const traits = getSpecialTraits(activeDetailId);
+  const evTraits = getEvTraits(activeDetailId);
+  const tIds = new Set(traits.map(function(t) { return t.id; }));
+  const eIds = new Set(evTraits.map(function(t) { return t.id; }));
+  Array.from(activeTraitIds).forEach(function(x) { if (!tIds.has(x)) activeTraitIds.delete(x); });
+  Array.from(activeEvTraitIds).forEach(function(x) { if (!eIds.has(x)) activeEvTraitIds.delete(x); });
+
+  let sp = '';
+  if (traits.length > 0) {
+    sp += '<div class="trait-section"><h3>特性オン/オフ（複数選択で重ねがけ）</h3><div class="trait-btn-row">';
+    traits.forEach(function(t) {
+      sp += '<button type="button" class="trait-btn' + (activeTraitIds.has(t.id) ? ' active' : '') + '" id="traitbtn-' + t.id + '" onclick="toggleTrait(\'' + t.id + '\')">' + t.label + '</button>';
+    });
+    sp += '</div></div>';
+  }
+  let ev = '';
+  if (evTraits.length > 0) {
+    ev += '<div class="trait-section"><h3>期待値ベースの特性（複数オンで重ねがけ・他の特性とも重複します）</h3><div class="trait-btn-row">';
+    evTraits.forEach(function(t) {
+      ev += '<button type="button" class="trait-btn ev-trait-btn' + (activeEvTraitIds.has(t.id) ? ' active' : '') + '" id="evtraitbtn-' + t.id + '" onclick="toggleEvTrait(\'' + t.id + '\')">' + t.display + '</button>';
+    });
+    ev += '</div></div>';
+  }
+  const spEl = document.getElementById('specialTraitArea');
+  const evEl = document.getElementById('evTraitArea');
+  if (spEl) spEl.innerHTML = sp;
+  if (evEl) evEl.innerHTML = ev;
+}
+
+// 本能で変わる基礎値（攻撃頻度・コスト・再生産・移動速度）の表示
+function talentExtraHtml(eff) {
+  if (!eff) return '';
+  const fmtN = function(v, d) { return (v === null || v === undefined) ? '---' : Number(v).toFixed(d === undefined ? 0 : d).replace(/\.0+$/, ''); };
+  const box = function(label, a, b, d) {
+    const changed = a !== null && b !== null && Math.abs(a - b) > 1e-9;
+    const val = changed ? fmtN(a, d) + ' → ' + fmtN(b, d) : fmtN(b, d);
+    return '<div class="detail-stat-box"><div class="label">' + label + '</div><div class="value' + (changed ? ' is-boosted' : '') + '">' + val + '</div></div>';
+  };
+  let html = '<div class="detail-extra"><div class="detail-stats">';
+  html += box('攻撃頻度(F)', eff.freq0, eff.freq1, 1);
+  html += box('移動速度', eff.speed0, eff.speed1);
+  html += box('コスト', eff.cost0, eff.cost1);
+  html += box('再生産(F)', eff.rec0, eff.rec1);
+  if (eff.recEven !== null) html += box('偶数番目の再生産(F)', eff.rec1, eff.recEven, 1);
+  html += '</div></div>';
+  return html;
+}
+
 function showDetail(id, event) {
   if (event && event.target.closest('input, a, .mult-box')) return;
 
   activeDetailId = id;
+  talentState = {};
   activeTraitIds = new Set();
   activeEvTraitIds = new Set();
 
@@ -734,27 +1025,15 @@ function showDetail(id, event) {
   }
 
   html += '<div id="detailStatsArea"></div>';
-
-  if (traits.length > 0) {
-    html += '<div class="trait-section"><h3>特性オン/オフ（複数選択で重ねがけ）</h3>';
-    html += '<div class="trait-btn-row">';
-    traits.forEach(function(t) {
-      html += '<button type="button" class="trait-btn" id="traitbtn-' + t.id + '" onclick="toggleTrait(\'' + t.id + '\')">' + t.label + '</button>';
-    });
-    html += '</div></div>';
-  }
-
-  const evTraits = EV_TRAITS[String(id)] || [];
-  if (evTraits.length > 0) {
-    html += '<div class="trait-section"><h3>期待値ベースの特性（複数オンで重ねがけ・他の特性とも重複します）</h3>';
-    html += '<div class="trait-btn-row">';
-    evTraits.forEach(function(t) {
-      html += '<button type="button" class="trait-btn ev-trait-btn" id="evtraitbtn-' + t.id + '" onclick="toggleEvTrait(\'' + t.id + '\')">' + t.display + '</button>';
-    });
-    html += '</div></div>';
-  }
+  html += '<div id="talentArea"></div>';
+  html += '<div id="specialTraitArea"></div>';
+  html += '<div id="evTraitArea"></div>';
 
   document.getElementById('detailContent').innerHTML = html;
+  talentState = {};
+  renderTalentArea();
+  renderTraitSections();
+  talentAfterChange();
   const panel = document.getElementById('detailPanel');
   panel.hidden = false;
   panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -765,6 +1044,7 @@ function showDetail(id, event) {
 function closeDetail() {
   document.getElementById('detailPanel').hidden = true;
   activeDetailId = null;
+  talentState = {};
   activeTraitIds = new Set();
   activeEvTraitIds = new Set();
 }
@@ -891,18 +1171,29 @@ function renderTraitResults() {
   const area = document.getElementById('detailStatsArea');
   if (!area) return;
 
-  const baseHp = readStat(activeDetailId, 'hp');
-  const baseAtk = readStat(activeDetailId, 'atk');
-  const baseDps = readStat(activeDetailId, 'dps');
+  let baseHp = readStat(activeDetailId, 'hp');
+  let baseAtk = readStat(activeDetailId, 'atk');
+  let baseDps = readStat(activeDetailId, 'dps');
 
-  const traits = SPECIAL_TRAITS[String(activeDetailId)] || [];
+  // 本能（基礎体力/攻撃力アップ・攻撃間隔短縮など）を先に反映した値を「基礎値」として、特性の倍率を重ねる
+  const tal = currentTalentEffects();
+  if (tal) {
+    const hpM = 1 + tal.hpPct / 100, atkM = 1 + tal.atkPct / 100;
+    const freqRatio = (tal.freq0 && tal.freq1) ? tal.freq0 / tal.freq1 : 1;   // 攻撃頻度だけを短縮して DPS = 攻撃力×30/頻度
+    if (baseHp !== null) baseHp = baseHp * hpM;
+    if (baseAtk !== null) baseAtk = baseAtk * atkM;
+    if (baseDps !== null) baseDps = baseDps * atkM * freqRatio;
+  }
+  const extra = talentExtraHtml(tal);
+
+  const traits = getSpecialTraits(activeDetailId);
   const activeSpecial = traits.filter(function(t) { return activeTraitIds.has(t.id); });
 
-  const evTraits = EV_TRAITS[String(activeDetailId)] || [];
+  const evTraits = getEvTraits(activeDetailId);
   const activeEv = evTraits.filter(function(t) { return activeEvTraitIds.has(t.id); });
 
   if (activeSpecial.length === 0 && activeEv.length === 0) {
-    area.innerHTML = combinedStatGroupHtml('', baseHp, baseAtk, null, baseDps, []);
+    area.innerHTML = combinedStatGroupHtml('', baseHp, baseAtk, null, baseDps, []) + extra;
     return;
   }
 
@@ -964,7 +1255,7 @@ function renderTraitResults() {
     }
   }
 
-  area.innerHTML = html;
+  area.innerHTML = html + extra;
 }
 </script>
 

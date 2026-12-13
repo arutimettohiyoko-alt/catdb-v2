@@ -546,6 +546,42 @@ def talent_stat_ids(f, basis):
     return {s['id'] for s in t['slots']}
 
 
+def build_panel(f):
+    """下部パネル用の本能データ。一覧の「特性の判定に使う状態」に関係なく、常に初期状態を基準に作る。
+    ・slots   : 本能スロット（Lv補間に必要な min / max と、意味づけ）
+    ・special : 本能の段階(base/normal/full)ごとの「特性オン/オフ」ボタン一覧
+    ・ev      : 初期状態の期待値ベース特性（波動・烈波など）。本能の分はJS側でスロットから加算する
+    ・freq / cost / recharge / speed : 本能で変わる基礎値
+    """
+    t = (f or {}).get('talents')
+    if not t or not t.get('slots'):
+        return None
+    base_ab, base_rs = f.get('abilities', []), f.get('resist', [])
+    n_ab = t.get('abilities_normal', base_ab)
+    f_ab = t.get('abilities_full', n_ab)
+    base_an = _analysis(base_ab, base_rs)
+    special = {
+        'base': compute_special_traits(base_an['inflict']),
+        'normal': compute_special_traits(_analysis(n_ab, base_rs)['inflict']),
+        'full': compute_special_traits(_analysis(f_ab, base_rs)['inflict']),
+    }
+    slots = []
+    for i, s in enumerate(t['slots']):
+        slots.append({
+            'i': i, 'id': s.get('id'), 'name': s.get('name'), 'super': bool(s.get('super')),
+            'maxLv': s.get('max_level') or s.get('max') or 1,
+            'min': s.get('min') or [0, 0, 0, 0],
+            'max': s.get('max_values') or s.get('values') or [0, 0, 0, 0],
+            'mode': s.get('mode'), 'labels': s.get('labels'), 'units': s.get('units'),
+            'noValue': bool(s.get('no_value')),
+        })
+    return {
+        'slots': slots, 'special': special, 'ev': compute_ev_traits(base_an['inflict']),
+        'freq': to_float(f.get('atk_freq')), 'cost': to_float(f.get('cost')),
+        'recharge': to_float(f.get('recharge')), 'speed': to_float(f.get('speed')),
+    }
+
+
 def compute_effect_matches(inflict_abilities):
     """inflict_abilities（無効ペア等を除いたテキスト一覧）から、
     該当する特殊効果キーワードidの集合を返す。"""
@@ -711,6 +747,7 @@ def zukan():
             'abilities': inflict_abilities,
             'immunity_tags': immunity_tags,
             'matched_attrs': sorted(matched_attrs, key=lambda k: ATTR_IDS.index(k)),
+            '_form': f,
             'special_traits': compute_special_traits(an['calc_list']),
             'ev_traits': compute_ev_traits(an['calc_list']),
             'resist_tags': sorted(an['resist']),
@@ -734,6 +771,12 @@ def zukan():
     all_matched_names = [r['name'] for r in results]
 
     special_traits_map = {str(r['id']): r['special_traits'] for r in page_results if r['special_traits']}
+    panel_map = {}
+    for r in page_results:
+        pm = build_panel(r.get('_form'))
+        if pm:
+            panel_map[str(r['id'])] = pm
+    panel_json = json.dumps(panel_map, ensure_ascii=False)
     special_traits_json = json.dumps(special_traits_map, ensure_ascii=False)
 
     ev_traits_map = {str(r['id']): r['ev_traits'] for r in page_results if r['ev_traits']}
@@ -769,6 +812,7 @@ def zukan():
         has_rarity_data=HAS_RARITY_DATA,
         growth_rules_json=json.dumps(GROWTH_RULES, ensure_ascii=False),
         special_traits_json=special_traits_json,
+        panel_json=panel_json,
         ev_traits_json=ev_traits_json,
         args=args,
         q=q, collabo=collabo, target=target, rarity=rarity, form_choice=form_choice,
