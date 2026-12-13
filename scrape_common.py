@@ -128,6 +128,11 @@ def _convert_line(line, enemy):
     return re.sub(r"\s+", " ", line).strip()
 
 
+# 特性辞書（呼び出し側がJSON内の辞書を見つけたら設定する）と、解釈できなかった要素の記録
+TRAIT_POOL = None
+UNRESOLVED = []
+
+
 def convert_traits(traits, enemy=False):
     """新サイトの特性リスト [[id, text, params], ...]（または {'text':...} のリスト）を
     旧データ形式のテキストリストへ変換する。
@@ -138,10 +143,18 @@ def convert_traits(traits, enemy=False):
     """
     abilities, resist = [], []
     for t in traits or []:
+        # 数値だけの要素は「特性辞書への参照」の可能性があるので、辞書があれば引く
+        if isinstance(t, int) and not isinstance(t, bool) and TRAIT_POOL and 0 <= t < len(TRAIT_POOL):
+            t = TRAIT_POOL[t]
         if isinstance(t, dict):
             text = t.get("text", "")
+        elif isinstance(t, str):
+            text = t
+        elif isinstance(t, (list, tuple)) and len(t) > 1 and isinstance(t[1], str):
+            text = t[1]
         else:
-            text = t[1] if len(t) > 1 else ""
+            UNRESOLVED.append({"item": t, "all": traits})  # 解釈できない要素は記録して読み飛ばす
+            continue
         for raw in str(text).split("\n"):
             line = _convert_line(raw, enemy)
             if not line:

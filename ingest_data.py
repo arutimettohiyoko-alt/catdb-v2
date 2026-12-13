@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 
+import scrape_common
 from scrape_common import (
     fetch_html, extract_json_script, to_str_num, calc_dps, convert_traits,
 )
@@ -53,9 +54,32 @@ TALENT_NAMES = {
     36: "対象属性追加（メタルな敵）", 37: "対象属性追加（天使）", 38: "対象属性追加（エイリアン）",
     39: "対象属性追加（ゾンビ）", 40: "対象属性追加（古代種）", 41: "対象属性追加（白い敵）",
     57: "対象属性追加（悪魔）",
+    69: "爆波無効", 73: "ニャンコンボ追加",
     # --- ステータス系
     25: "生産コスト割引", 26: "再生産短縮(推定)", 27: "移動速度アップ(推定)",
     31: "基本攻撃力アップ", 32: "基本体力アップ",
+    61: "攻撃間隔短縮", 71: "体力アップ＋（超本能）", 72: "生産時間減少（偶数番目の個体のみ）",
+}
+
+# 本能スロットの効果値（values / min の4要素）の意味。
+# サイトの特性テキストとの照合で意味が確認できたものだけ登録（無いIDは labels=None で生値のみ保存）。
+#   min    : 本能Lv1のときの値 / max_values: 最大Lvのときの値
+#   ※Lvごとの途中の値は、保存した2つの値と max_level から後で補間して使う想定
+PARAM_LABELS = {
+    8: ["発動確率%"],
+    10: ["体力減少率%（発動体力 = 100 − 値 %以下）", "攻撃力上昇%"],
+    13: ["発動確率%"],
+    15: ["発動確率%"],
+    17: ["発動確率%", "波動Lv"],
+    25: ["割引額（基本コスト値。表示コストは×1.5）"],
+    27: ["移動速度加算(推定)"],
+    31: ["攻撃力上昇率%"],
+    32: ["体力上昇率%"],
+    50: ["発動確率%", "追加ダメージ倍率%（200=x2）"],
+    56: ["発動確率%", "烈波Lv", "発生位置（÷4で実値）", "範囲幅（÷4で実値）"],
+    58: ["発動確率%"],
+    62: ["発動確率%", "小波動Lv"],
+    65: ["発動確率%", "小烈波Lv", "発生位置（÷4で実値）", "範囲幅（÷4で実値）"],
 }
 unknown_talent_ids = {}
 
@@ -145,7 +169,13 @@ def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
             name = f"本能ID{aid}"
         slots.append({
             "slot": sl.get("slot"), "id": aid, "name": name, "super": is_super,
-            "max": sl.get("max"), "values": sl.get("values"),
+            "max": sl.get("max"),                      # 最大Lv（従来キー。max_level と同じ）
+            "max_level": sl.get("max"),
+            "required_level": sl.get("requiredLevel") or 0,   # 解放に必要なキャラLv（超本能は60など）
+            "min": sl.get("min"),                      # Lv1の効果値（4要素）
+            "max_values": sl.get("values"),            # 最大Lvの効果値（4要素）
+            "values": sl.get("values"),                # 従来キー（max_values と同じ）
+            "labels": PARAM_LABELS.get(aid),           # 各要素の意味（不明なら None）
         })
     if not slots:
         return None
@@ -228,6 +258,11 @@ def build_units(data):
     idx = {n: i for i, n in enumerate(schema[0])}
     sidx = {n: i for i, n in enumerate(schema[1])}
     cidx = {n: i for i, n in enumerate(schema[2])}
+
+    # 特性の参照辞書がJSON内にあれば使う（形式が変わっても落ちないようにするための保険）
+    pools = data.get("pools") or {}
+    scrape_common.TRAIT_POOL = pools.get("traits") or pools.get("trait") or data.get("traitPool") or None
+    scrape_common.UNRESOLVED.clear()
 
     need = ["hp", "attack", "frequency", "range", "speed", "cost", "production", "area", "start", "kb", "traits", "dps", "calculation"]  # traitModes は無くても動く
     missing = [k for k in need if k not in sidx]
@@ -359,6 +394,16 @@ def main():
 
     units, skipped = build_units(data)
     print(f"ステータスなしでスキップした行: {skipped}")
+    if scrape_common.UNRESOLVED:
+        n_un = len(scrape_common.UNRESOLVED)
+        print(f"⚠ 解釈できない特性データが {n_un} 件ありました（読み飛ばして続行します）")
+        with open("trait_debug.txt", "w", encoding="utf-8") as f:
+            f.write(f"pools のキー: {list((data.get('pools') or {}).keys())}\n")
+            f.write(f"JSON直下のキー: {list(data.keys())}\n\n")
+            for ex in scrape_common.UNRESOLVED[:15]:
+                f.write("要素: " + json.dumps(ex["item"], ensure_ascii=False) + "\n")
+                f.write("  同じリスト全体: " + json.dumps(ex["all"], ensure_ascii=False)[:600] + "\n")
+        print("   詳細を trait_debug.txt に保存しました（内容を共有してもらえれば正しく解釈します）。")
     new_list = to_json_list(units)
     n, nforms, miss = sanity(new_list)
     rep = talent_report(only_unknown=not args.talent_report)
