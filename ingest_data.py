@@ -56,7 +56,7 @@ TALENT_NAMES = {
     57: "対象属性追加（悪魔）",
     69: "爆波無効", 73: "ニャンコンボ追加",
     # --- ステータス系
-    25: "生産コスト割引", 26: "再生産短縮(推定)", 27: "移動速度アップ(推定)",
+    25: "生産コスト割引", 26: "再生産短縮", 27: "移動速度アップ",
     31: "基本攻撃力アップ", 32: "基本体力アップ",
     61: "攻撃間隔短縮", 71: "体力アップ＋（超本能）", 72: "生産時間減少（偶数番目の個体のみ）",
 }
@@ -72,7 +72,7 @@ PARAM_LABELS = {
     15: ["発動確率%"],
     17: ["発動確率%", "波動Lv"],
     25: ["割引額（基本コスト値。表示コストは×1.5）"],
-    27: ["移動速度加算(推定)"],
+    27: ["移動速度の加算（ゲーム内の「移動速度」の単位）"],
     31: ["攻撃力上昇率%"],
     32: ["体力上昇率%"],
     50: ["発動確率%", "追加ダメージ倍率%（200=x2）"],
@@ -80,7 +80,62 @@ PARAM_LABELS = {
     58: ["発動確率%"],
     62: ["発動確率%", "小波動Lv"],
     65: ["発動確率%", "小烈波Lv", "発生位置（÷4で実値）", "範囲幅（÷4で実値）"],
+    26: ["短縮時間（フレーム。÷30で秒）"],
+    61: ["攻撃間隔の短縮率%"],
+    71: ["体力上昇率%（基本体力アップに加算）"],
+    72: ["再生産時間の短縮率%（偶数番目の個体のみ）"],
+    73: [],   # ニャンコンボ追加は数値なし（min/max_values は無意味なので無視する）
 }
+
+# 各要素の単位（PARAM_LABELS と同じ並び）。"" は単位なし。
+PARAM_UNITS = {
+    8: ["%"], 10: ["%", "%"], 13: ["%"], 15: ["%"], 17: ["%", "Lv"],
+    25: ["基本コスト値"], 26: ["F"], 27: ["移動速度"], 31: ["%"], 32: ["%"], 50: ["%", "%"],
+    56: ["%", "Lv", "", ""], 58: ["%"], 61: ["%"], 62: ["%", "Lv"], 65: ["%", "Lv", "", ""],
+    71: ["%"], 72: ["%"], 73: [],
+}
+NO_VALUE_IDS = {73}   # 数値を持たない本能（ニャンコンボ追加）
+
+# --- 「既存の効果を強化」か「新しい効果を追加」かの判別 -------------------------
+# 妨害・攻撃系の本能は、同じ能力IDでも次の3通りの意味を持つ（ユニットの初期特性によって変わる）。
+#   chance_up   : 既存の効果の「発動確率」を強化する（効果値の先頭が確率の加算）
+#   duration_up : 既存の効果の「効果時間」を強化する（効果値[0]=0, [1]=時間の加算）
+#   new         : 持っていない効果を新たに追加する（確率・効果時間などが固定値＋Lvで増加）
+# 効果値の形（確率・時間のどちらが0か）と、初期特性にその効果があるかで判別する。
+EFFECT_PATTERNS = {
+    1: r"攻撃力\d+％に低下", 2: r"動きを止める", 3: r"動きを遅くする", 8: r"確率でふっとばす",
+    13: r"クリティカル", 15: r"バリアブレイク", 17: r"確率で(?:Lv\d+)?(?<!小)波動",
+    50: r"渾身の一撃", 56: r"確率でLv\d+(?<!小)烈波", 58: r"悪魔シールド貫通",
+    60: r"呪う", 62: r"確率でLv\d+小波動", 65: r"確率でLv\d+小烈波", 67: r"確率で爆波",
+}
+DURATION_IDS = {1, 2, 3, 60}   # 効果値[1]が効果時間（生値F）になる妨害
+DURATION_LABELS = {
+    "new": ["発動確率%", "効果時間（生値F）", "攻撃力の残存%（攻撃力低下のみ）"],
+    "duration_up": ["（未使用）", "効果時間の加算（生値F）"],
+    "chance_up": ["発動確率の加算%"],
+}
+DURATION_UNITS = {"new": ["%", "F", "%"], "duration_up": ["", "F"], "chance_up": ["%"]}
+
+
+def classify_mode(aid, max_values, base_abilities):
+    pat = EFFECT_PATTERNS.get(aid)
+    if pat is None or not isinstance(max_values, list) or not max_values:
+        return None
+    chance = max_values[0] or 0
+    dur = (max_values[1] if len(max_values) > 1 else 0) or 0
+    has_base = any(re.search(pat, a) for a in base_abilities or [])
+    if aid in DURATION_IDS:
+        if chance == 0 and dur > 0:
+            return "duration_up"
+        if chance > 0 and dur > 0:
+            return "new"
+        if chance > 0:
+            return "chance_up" if has_base else "new"
+        return None
+    if chance > 0:
+        return "chance_up" if has_base else "new"
+    return None
+
 unknown_talent_ids = {}
 skipped_slots = []   # 解釈できなかったスロット（診断用）
 TALENT_POOL = None   # 本能スロットが辞書参照(数値)になっている場合の辞書
@@ -212,6 +267,15 @@ def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
             unknown_talent_ids.setdefault(aid, 0)
             unknown_talent_ids[aid] += 1
             name = f"本能ID{aid}"
+        mode = classify_mode(aid, sl.get("values"), base_abilities)
+        labels = PARAM_LABELS.get(aid)
+        units = PARAM_UNITS.get(aid)
+        if mode and aid in DURATION_IDS:
+            labels, units = list(DURATION_LABELS[mode]), list(DURATION_UNITS[mode])
+            if aid != 1 and mode == "new":      # 3番目（攻撃力の残存%）は攻撃力低下だけ
+                labels, units = labels[:2], units[:2]
+        elif mode == "chance_up" and labels:
+            labels = ["発動確率の加算%"] + list(labels[1:])
         slots.append({
             "slot": sl.get("slot"), "id": aid, "name": name, "super": is_super,
             "max": sl.get("max"),                      # 最大Lv（従来キー。max_level と同じ）
@@ -220,7 +284,10 @@ def parse_talents(stats, sidx, cidx, base_abilities, base_resist):
             "min": sl.get("min"),                      # Lv1の効果値（4要素）
             "max_values": sl.get("values"),            # 最大Lvの効果値（4要素）
             "values": sl.get("values"),                # 従来キー（max_values と同じ）
-            "labels": PARAM_LABELS.get(aid),           # 各要素の意味（不明なら None）
+            "mode": mode,                              # new / chance_up / duration_up / None(該当なし)
+            "labels": labels,                          # 各要素の意味（不明なら None）
+            "units": units,                            # 各要素の単位（不明なら None）
+            "no_value": aid in NO_VALUE_IDS,           # True なら数値なし（min/max_values は無視）
         })
     if not slots:
         return None
