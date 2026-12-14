@@ -859,6 +859,19 @@ def zukan():
         ab, rs = _join_pairs(f.get('abilities', [])), list(f.get('resist', []))
         if ab or rs:
             ability_map[str(r['id'])] = {'abilities': ab, 'resist': rs}
+    # 本能を持たないキャラにも、本能持ちと同じステータス欄（攻撃頻度・移動速度・コスト・再生産、攻撃発生・攻撃間隔・後隙・射程・ノックバック）を出すための基礎値
+    base_stats_map = {}
+    for r in page_results:
+        if str(r['id']) in panel_map:
+            continue
+        f = r.get('_form') or {}
+        base_stats_map[str(r['id'])] = {
+            'freq': to_float(f.get('atk_freq')), 'start': to_float(f.get('atk_start')),
+            'tba': to_float(f.get('atk_interval')), 'back': to_float(f.get('backswing')),
+            'cost': to_float(f.get('cost')), 'recharge': to_float(f.get('recharge')),
+            'speed': to_float(f.get('speed')), 'range': to_float(f.get('range')), 'kb': to_float(f.get('kb')),
+        }
+    base_stats_json = json.dumps(base_stats_map, ensure_ascii=False)
     ability_json = json.dumps(ability_map, ensure_ascii=False)
     panel_json = json.dumps(panel_map, ensure_ascii=False)
     special_traits_json = json.dumps(special_traits_map, ensure_ascii=False)
@@ -898,6 +911,7 @@ def zukan():
         special_traits_json=special_traits_json,
         panel_json=panel_json,
         ability_json=ability_json,
+        base_stats_json=base_stats_json,
         ev_traits_json=ev_traits_json,
         args=args,
         q=q, collabo=collabo, target=target, rarity=rarity, form_choice=form_choice,

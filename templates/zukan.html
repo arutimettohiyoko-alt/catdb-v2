@@ -711,6 +711,7 @@ document.addEventListener('DOMContentLoaded', initLevelControls);
 <script>
 const SPECIAL_TRAITS = {{ special_traits_json|safe }};
 const EV_TRAITS = {{ ev_traits_json|safe }};
+const BASE_STATS = {{ base_stats_json|safe }};   // 本能を持たないキャラのステータス欄用の基礎値
 const ABILITY_LIST = {{ ability_json|safe }};   // 本能を持たないキャラの全特性表示用（特性・耐性のテキスト）
 const PANEL_DATA = {{ panel_json|safe }};   // 本能を持つキャラの下部パネル用データ（一覧の表示状態に依存しない）
 let talentState = {};   // スロット番号 -> {on: bool, lv: number}
@@ -1028,24 +1029,36 @@ function renderTraitSections() {
 }
 
 // 本能で変わる基礎値（攻撃頻度・コスト・再生産・移動速度）の表示
-function talentExtraHtml(eff) {
+function staticEff(id) {
+  const b = BASE_STATS[String(id)];
+  if (!b) return null;
+  return { freq0: b.freq, freq1: b.freq, cost0: b.cost, cost1: b.cost, rec0: b.recharge, rec1: b.recharge, recEven: null,
+           speed0: b.speed, speed1: b.speed, tba0: b.tba, tba1: b.tba, back: b.back, start0: b.start,
+           range: b.range, kb: b.kb, timingApprox: false };
+}
+
+// レベルスライダー下のステータス欄（体力・攻撃力・DPS）の下に、残りのステータスを2段で表示する。本能の有無に関係なく全キャラ共通
+//   1段目: 攻撃頻度 / 移動速度 / コスト / 再生産（本能で変わる値は 初期 → 現在）
+//   2段目: 攻撃発生 / 攻撃間隔 / 後隙 / 射程 / ノックバック
+function extraStatsHtml(eff) {
   if (!eff) return '';
   const fmtN = function(v, d) { return (v === null || v === undefined) ? '---' : Number(v).toFixed(d === undefined ? 0 : d).replace(/\.0+$/, ''); };
   const box = function(label, a, b, d) {
+    if (a === null && b === null) return '';
     const changed = a !== null && b !== null && Math.abs(a - b) > 1e-9;
-    const val = changed ? fmtN(a, d) + ' → ' + fmtN(b, d) : fmtN(b, d);
+    const val = changed ? fmtN(a, d) + ' → ' + fmtN(b, d) : fmtN(b !== null ? b : a, d);
     return '<div class="detail-stat-box"><div class="label">' + label + '</div><div class="value' + (changed ? ' is-boosted' : '') + '">' + val + '</div></div>';
   };
-  let html = '<div class="detail-extra"><div class="detail-stats">';
-  html += box('攻撃頻度(F)', eff.freq0, eff.freq1, 1);
-  html += box('移動速度', eff.speed0, eff.speed1);
-  html += box('コスト', eff.cost0, eff.cost1);
-  html += box('再生産(F)', eff.rec0, eff.rec1);
-  if (eff.recEven !== null) html += box('偶数番目の再生産(F)', eff.rec1, eff.recEven, 1);
-  html += '</div>';
+  let row1 = box('攻撃頻度(F)', eff.freq0, eff.freq1, 1) + box('移動速度', eff.speed0, eff.speed1) +
+             box('コスト', eff.cost0, eff.cost1) + box('再生産(F)', eff.rec0, eff.rec1, 1);
+  if (eff.recEven !== null && eff.recEven !== undefined) row1 += box('偶数番目の再生産(F)', eff.rec1, eff.recEven, 1);
+  const row2 = box('攻撃発生(F)', eff.start0, eff.start0) + box('攻撃間隔(F)', eff.tba0, eff.tba1) +
+               box('後隙(F)', eff.back, eff.back) + box('射程', eff.range, eff.range) + box('ノックバック', eff.kb, eff.kb);
+  let html = '<div class="detail-extra">';
+  if (row1) html += '<div class="detail-stats">' + row1 + '</div>';
+  if (row2) html += '<div class="detail-stats" style="margin-top:6px;">' + row2 + '</div>';
   if (eff.timingApprox) html += '<div class="allab-note">※ この形態は攻撃頻度の内訳が使えないため、攻撃発生を除いた部分を短縮して近似しています。</div>';
-  html += '</div>';
-  return html;
+  return html + '</div>';
 }
 
 function escHtml(s) {
@@ -1288,7 +1301,7 @@ function renderTraitResults() {
     if (baseAtk !== null) baseAtk = baseAtk * atkM;
     if (baseDps !== null) baseDps = baseDps * atkM * freqRatio;
   }
-  const extra = talentExtraHtml(tal);
+  const extra = extraStatsHtml(tal || staticEff(activeDetailId));
 
   const traits = getSpecialTraits(activeDetailId);
   const activeSpecial = traits.filter(function(t) { return activeTraitIds.has(t.id); });
