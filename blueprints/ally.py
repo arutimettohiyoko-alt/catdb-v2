@@ -76,7 +76,7 @@ EFFECT_KEYWORDS = [
     ("revive", "1度だけ生き残る", "1度だけ生き残る", False),
     ("money", "お金x2", "お金x2", False),
     ("vs_castle", "対お城", "敵城", False),
-    ("self_metal", "メタル化", r'^メタル（被ダメージ', True),
+    ("self_metal", "メタル化", r'^メタル(?:（被ダメージ|\s*$)', True),   # 旧サイト「メタル（被ダメージ1…）」・新サイト「メタル」の両方
     ("curse", "呪い", "呪い", False),
 ]
 

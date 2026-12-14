@@ -31,16 +31,23 @@ ATTR_MAP = {
     "メタルな敵": "metal", "天使": "angel", "エイリアン": "alien", "ゾンビ": "zombie",
     "古代種": "ancient", "悪魔": "devil", "超生命体": "superorganism", "超獣": "superbeast",
     "超賢者": "sage", "怪人": "kaijin", "魔女": "witch", "使徒": "apostle",
+    "メタル": "metal",   # サイトの表記は「メタル」（「メタルな敵」ではない）
     "無属性な敵": "none_attr", "無属性": "none_attr",
     "スターエイリアン": "star_alien", "エイリアン（スター）": "star_alien", "エイリアン(スター)": "star_alien",
 }
+# 敵の「お城」は属性ではなく敵城タイプの表記。図鑑の属性絞り込みには無いので、警告を出さず無視する
+IGNORED_ATTRS = {"お城"}
 unknown_attrs = set()
 
 
 def convert_attributes(labels):
     ids = []
     for lab in labels or []:
+        if lab in IGNORED_ATTRS:
+            continue
         aid = ATTR_MAP.get(lab)
+        if aid is None and lab.startswith("メタル"):
+            aid = "metal"                              # 「メタル〇〇」系の表記ゆれ
         if aid is None:
             unknown_attrs.add(lab)
             continue
@@ -48,6 +55,55 @@ def convert_attributes(labels):
         if aid == "star_alien" and "alien" not in ids:
             ids.append("alien")  # スターエイリアンは常にエイリアンでもある
     return ids
+
+
+def normalize_rows(data):
+    """各行が配列（項目名なし）になっている新形式を、従来の辞書形式（項目名つき）に直す。
+    列名は data["schema"] から取る。schema は
+      [行の列名リスト, config の列名リスト]  /  行の列名リストだけ  /  {"rows": [...], "config": [...]}
+    のいずれにも対応する。辞書形式ならそのまま返す。対応できなければ None。"""
+    rows = data.get("rows") or []
+    if not rows or isinstance(rows[0], dict):
+        return rows
+    schema = data.get("rowSchema") or data.get("schema")      # 現行は rowSchema（{"row": [...], "config": [...]}）
+    names = sub = None
+    if isinstance(schema, dict):
+        names = schema.get("rows") or schema.get("row")
+        sub = schema.get("config") or schema.get("stats")
+    elif isinstance(schema, list) and schema:
+        if isinstance(schema[0], list):
+            names = schema[0]
+            sub = schema[1] if len(schema) > 1 and isinstance(schema[1], list) else None
+        elif all(isinstance(x, str) for x in schema):
+            names = schema
+    if not names:
+        return None
+    out = []
+    for r in rows:
+        if not isinstance(r, list):
+            return None
+        d = dict(zip(names, r))
+        cfg = d.get("config")
+        if isinstance(cfg, list) and sub:
+            d["config"] = dict(zip(sub, cfg))
+        out.append(d)
+    return out
+
+
+def write_structure_debug(data, path="enemy_debug.txt"):
+    """読み取れなかったときの原因調査用に、データ構造の要約を書き出す。"""
+    lines = [f"JSON直下のキー: {list(data.keys())}"]
+    for k, v in data.items():
+        if k == "rows":
+            lines.append(f"rows: {len(v)}行 / 1行目の型={type(v[0]).__name__ if v else '-'}")
+            continue
+        head = v[0] if isinstance(v, list) and v else v
+        lines.append(f"[{k}] 型={type(v).__name__} 長さ={len(v) if hasattr(v, '__len__') else '-'} 先頭={json.dumps(head, ensure_ascii=False)[:500]}")
+    lines.append("schema: " + json.dumps(data.get("schema") or data.get("rowSchema"), ensure_ascii=False)[:3000])
+    for i, r in enumerate((data.get("rows") or [])[:3]):
+        lines.append(f"--- 行{i}(生): " + json.dumps(r, ensure_ascii=False)[:2500])
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 
 def build_enemies(data):
@@ -161,6 +217,15 @@ def main():
         sys.exit(1)
     print(f"JSON読み込みOK: 行数={len(data['rows'])} / 特性辞書={len(data.get('traitPool') or [])}件")
 
+    rows = normalize_rows(data)
+    ok_rows = bool(rows) and isinstance(rows[0], dict) and isinstance((rows[0].get("config") or {}), dict) \
+        and "hp" in (rows[0].get("config") or {})
+    if not ok_rows:
+        write_structure_debug(data)
+        print("❌ 敵データの形式が想定と違うため読み取れませんでした（行の列名やconfigの形式が不明）。")
+        print("   データ構造の要約を enemy_debug.txt に保存しました。その内容を共有してもらえれば、新しい形式に合わせます。")
+        sys.exit(1)
+    data["rows"] = rows
     enemies, bad = build_enemies(data)
     with_ab = sum(1 for e in enemies if e["stats"]["abilities"])
     collabo = sum(1 for e in enemies if e["is_collabo"])

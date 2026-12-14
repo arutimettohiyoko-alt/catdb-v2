@@ -1,0 +1,11 @@
+JSON直下のキー: ['rows', 'traitPool', 'reference', 'accounting', 'page', 'rowSchema']
+rows: 774行 / 1行目の型=list
+[traitPool] 型=list 長さ=653 先頭={"icon": "sp912", "text": "3連続攻撃（攻撃力 213 12 25 攻発 2F（0.07秒） 8F（0.27秒） 16F（0.53秒））※全撃、特性効果追加あり", "html": "<ul class=\"traits-list traits-with-icons\"><li><img class=\"trait-icon\" src=\"https://battlecats-db.imgs-server.com/Icon/Abilities/sp912.png\" alt=\"\" draggable=\"false\" loading=\"lazy\"><span class=\"trait-text\">3連続攻撃（攻撃力 <span data-enemy-hit=\"1\" style=\"color:var(--text-orange-light)\">213</span> <span data-enemy-hit=\"2\" style=\"color:var(--text-cyan)\">12</span> <span data-enemy-h
+[reference] 型=dict 長さ=13 先頭={"hp": [[1, 5], 5, 5, [10, 11], 15, [20, 4], 22, [30, 4], [50, 7], 55, 70, 80, 80, [90, 5], 99, [100, 30], 120, 120, 125, 150, 150, 180, 180, 180, 200, 200, 215, 250, 297, 299, 300, 360, 450, [500, 8], 540, 550, 640, 650, 700, 700, 800, 900, 900, [1000, 6], 1200, 1300, [1500, 6], 1700, 1800, 1800, [2000, 4], [2400, 4], 2500, 2500, 2500, [3000, 16], 3200, 3500, 3600, 3600, 3800, [4000, 8], 4444, 4500, 4500, 4500, 4800, [5000, 12], 6000, 6000, 6300, 6500, 6500, 6640, 7000, 7000, 7000, 7500, 7500, 
+[accounting] 型=dict 長さ=3 先頭={"available": true, "maxLevel": 20, "maxPlus": 10}
+[page] 型=dict 長さ=3 先頭={"key": "all", "title": "全敵キャラ一覧", "attribute": ""}
+[rowSchema] 型=dict 長さ=3 先頭={"row": ["id", "name", "attributes", "icon", "kb", "collab", "config", "traits"], "config": ["id", "hp", "attacks", "canAttack", "frequency", "frequencyEnabled", "dpsEnabled", "treasureMode", "speed", "range", "attackStart", "money", "area", "accounting"], "folder": "https://battlecats-db.imgs-server.com/Icon/Enemy/"}
+schema: null
+--- 行0(生): ["0002", "わんこ", ["白い敵"], "0000_e.png", 3, false, ["0002", 90, [8, 0, 0], true, 47, true, true, "none", 5, 110, 8, 15, false, null], []]
+--- 行1(生): ["0003", "にょろ", ["白い敵"], "0001_e.png", 3, false, ["0003", 100, [15, 0, 0], true, 37, true, true, "none", 8, 110, 8, 30, false, null], []]
+--- 行2(生): ["0004", "例のヤツ", ["白い敵"], "0002_e.png", 1, false, ["0004", 200, [20, 0, 0], true, 30, true, true, "none", 10, 110, 10, 75, false, null], []]

@@ -1055,7 +1055,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "80",
@@ -1220,7 +1220,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "8000",
@@ -1245,7 +1245,7 @@
         "is_valid": true,
         "is_collabo": true,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -1268,7 +1268,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "800",
@@ -1291,7 +1291,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "50",
@@ -1314,7 +1314,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "299",
@@ -1341,7 +1341,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "22000",
@@ -1628,7 +1628,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "77777",
@@ -1990,7 +1990,7 @@
         "is_valid": true,
         "is_collabo": true,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "99",
@@ -2692,7 +2692,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "5",
@@ -2786,7 +2786,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "50",
@@ -2928,7 +2928,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "215",
@@ -3423,7 +3423,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "30",
@@ -4364,7 +4364,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "30",
@@ -6359,7 +6359,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -7060,7 +7060,7 @@
         "is_valid": true,
         "is_collabo": true,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "297",
@@ -7083,7 +7083,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "50",
@@ -7279,7 +7279,7 @@
         "is_valid": true,
         "is_collabo": true,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -8061,7 +8061,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "20",
@@ -8523,7 +8523,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "55",
@@ -8546,7 +8546,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "2400",
@@ -8983,7 +8983,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -10461,7 +10461,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -10805,7 +10805,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "15",
@@ -11288,7 +11288,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "22",
@@ -11573,7 +11573,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -11782,7 +11782,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "5",
@@ -12304,7 +12304,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "150",
@@ -12459,7 +12459,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -12724,7 +12724,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -12994,7 +12994,7 @@
             "money": "2000",
             "abilities": [
                 "遠方範囲攻撃（範囲250～650）",
-                "50％の確率で渾身の一撃（追加ダメージx2 8,000）"
+                "50％の確率で渾身の一撃（与ダメ x3）"
             ],
             "resist": []
         },
@@ -13341,7 +13341,7 @@
             "kb": "4",
             "money": "500",
             "abilities": [
-                "10％の確率で渾身の一撃（追加ダメージx2 13,736）"
+                "10％の確率で渾身の一撃（与ダメ x3）"
             ],
             "resist": []
         },
@@ -13743,7 +13743,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "20",
@@ -14057,7 +14057,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -14450,7 +14450,7 @@
             "abilities": [
                 "3連続攻撃（攻撃力 6,500 6,500 6,500 攻発 10F（0.33秒） 21F（0.7秒） 32F（1.07秒））※全撃、特性効果追加あり",
                 "遠方範囲攻撃（範囲 1～251 1～301 1～351）",
-                "5％の確率で渾身の一撃（追加ダメージx2 1撃目13,000 2撃目13,000 3撃目13,000）",
+                "5％の確率で渾身の一撃（与ダメ x3）",
                 "無効",
                 "（烈波 止める 遅くする）"
             ],
@@ -14984,7 +14984,7 @@
             "money": "1000",
             "abilities": [
                 "遠方範囲全方位攻撃（範囲-400～400）",
-                "20％の確率で渾身の一撃（追加ダメージx2 10,000）"
+                "20％の確率で渾身の一撃（与ダメ x3）"
             ],
             "resist": []
         },
@@ -15023,7 +15023,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -15535,7 +15535,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -15698,7 +15698,7 @@
         "is_valid": true,
         "is_collabo": true,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "50",
@@ -16176,7 +16176,7 @@
             "abilities": [
                 "遠方範囲全方位攻撃（範囲-320～320）",
                 "烈波カウンター",
-                "20％の確率で渾身の一撃（追加ダメージx5 165,000）",
+                "20％の確率で渾身の一撃（与ダメ x6）",
                 "悪魔シールド HP500,000（KB時 HP500,000で再生）"
             ],
             "resist": []
@@ -16241,7 +16241,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "20",
@@ -16266,7 +16266,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -17167,7 +17167,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "100",
@@ -18487,7 +18487,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "30",
@@ -18674,7 +18674,7 @@
             "money": "2000",
             "abilities": [
                 "50％の確率で150F攻撃力50％に低下",
-                "20％の確率で渾身の一撃（追加ダメージx2 6,000）"
+                "20％の確率で渾身の一撃（与ダメ x3）"
             ],
             "resist": []
         },
@@ -18925,7 +18925,7 @@
             "money": "3000",
             "abilities": [
                 "遠方範囲全方位攻撃（範囲-300～290）",
-                "10％の確率で渾身の一撃（追加ダメージx5 750）"
+                "10％の確率で渾身の一撃（与ダメ x6）"
             ],
             "resist": []
         },
@@ -19546,7 +19546,7 @@
         "is_valid": true,
         "is_collabo": false,
         "attributes": [
-            "none_attr"
+            "metal"
         ],
         "stats": {
             "hp": "30",
