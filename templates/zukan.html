@@ -1037,7 +1037,9 @@ function talentExtraHtml(eff) {
   html += box('コスト', eff.cost0, eff.cost1);
   html += box('再生産(F)', eff.rec0, eff.rec1);
   if (eff.recEven !== null) html += box('偶数番目の再生産(F)', eff.rec1, eff.recEven, 1);
-  html += '</div></div>';
+  html += '</div>';
+  if (eff.timingApprox) html += '<div class="allab-note">※ この形態は攻撃頻度の内訳が使えないため、攻撃発生を除いた部分を短縮して近似しています。</div>';
+  html += '</div>';
   return html;
 }
 
@@ -1056,38 +1058,7 @@ function renderAllAbilities() {
   const eff = currentTalentEffects();
   const st = p.stages[eff.textStage], base = p.stages.base, normal = p.stages.normal;
 
-  const hp0 = readStat(activeDetailId, 'hp'), atk0 = readStat(activeDetailId, 'atk'), dps0 = readStat(activeDetailId, 'dps');
-  const atkM = 1 + eff.atkPct / 100, hpM = 1 + eff.hpPct / 100;
-  const fr = (eff.freq0 && eff.freq1) ? eff.freq0 / eff.freq1 : 1;
-  const rows = [
-    ['体力', hp0, hp0 !== null ? hp0 * hpM : null, 0],
-    ['攻撃力', atk0, atk0 !== null ? atk0 * atkM : null, 0],
-    ['DPS', dps0, dps0 !== null ? dps0 * atkM * fr : null, 0],
-    ['攻撃頻度(F)', eff.freq0, eff.freq1, 1],
-    ['攻撃発生(F)', eff.start0, eff.start0, 0],
-    ['攻撃間隔(F)', eff.tba0, eff.tba1, 0],
-    ['後隙(F)', eff.back, eff.back, 0],
-    ['射程', eff.range, eff.range, 0],
-    ['移動速度', eff.speed0, eff.speed1, 0],
-    ['ノックバック', eff.kb, eff.kb, 0],
-    ['コスト', eff.cost0, eff.cost1, 0],
-    ['再生産(F)', eff.rec0, eff.rec1, 1],
-  ];
-  if (eff.recEven !== null) rows.push(['偶数番目の再生産(F)', eff.rec1, eff.recEven, 1]);
-  const fmt = function(v, d) {
-    if (v === null || v === undefined) return '---';
-    return Number(v).toLocaleString(undefined, { maximumFractionDigits: d || 0 });
-  };
-  let h = '<div class="trait-section allab"><h3>全能力（本能・超本能の解放に連動）</h3>';
-  h += '<table class="allab-table"><tbody>';
-  rows.forEach(function(r) {
-    if (r[1] === null && r[2] === null) return;
-    const changed = r[1] !== null && r[2] !== null && Math.abs(r[1] - r[2]) > 1e-9;
-    const val = changed ? fmt(r[1], r[3]) + ' → <b>' + fmt(r[2], r[3]) + '</b>' : fmt(r[2] !== null ? r[2] : r[1], r[3]);
-    h += '<tr><td>' + r[0] + '</td><td class="' + (changed ? 'is-boosted' : '') + '">' + val + '</td></tr>';
-  });
-  h += '</tbody></table>';
-  if (eff.timingApprox) h += '<div class="allab-note">※ この形態は攻撃頻度の内訳が使えないため、攻撃発生を除いた部分を短縮して近似しています。</div>';
+  let h = '<div class="trait-section allab"><h3>全特性（本能・超本能の解放に連動）</h3>';
 
   const badge = function(line, kind) {
     if (base[kind].indexOf(line) >= 0) return '';
@@ -1102,8 +1073,9 @@ function renderAllAbilities() {
     old.forEach(function(l) { if (cur.indexOf(l) < 0) o += '<li class="allab-replaced">' + escHtml(l) + '（強化前）</li>'; });
     return o + '</ul>';
   };
-  h += lines('特性', 'abilities');
-  h += lines('耐性', 'resist');
+  const body = lines('特性', 'abilities') + lines('耐性', 'resist');
+  if (!body) { area.innerHTML = ''; return; }
+  h += body;
   area.innerHTML = h + '</div>';
 }
 
