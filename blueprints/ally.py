@@ -115,18 +115,42 @@ RESIST_KEYWORDS = [
     ("res_poison", "毒撃耐性", "毒撃"),
 ]
 
-# --- 本能・超本能の種類（絞り込みチップ） ------------------------------------
-# JSONに保存されている本能スロット（能力ID・名前）から、実際に存在するものを自動で一覧化する。
-# 名前は ingest_data.py の TALENT_NAMES 由来（変更したら ingest_data.py を再実行）。
-def build_talent_id_list(chars):
-    seen = {}
+# --- 本能の絞り込みチップ ------------------------------------------------------
+# 波動・めっぽう強い・各種無効・各種耐性など「特性として既に絞り込める本能」は、
+#   ・「特性の判定に使う状態」（初期／本能解放後／超本能解放後／新たに得る特性のみ…）
+#   ・属性・特殊効果・耐性・無効の既存チェック
+# で絞り込めるため、ここには含めない。既存の特性では表せない次の2種類だけをチップにする。
+#   target : 対象属性の追加
+#   stat   : 基礎ステータス・コスト・再生産・移動速度などの強化
+# （能力ID, 表示名）。名前はこの定義を使う（JSONに保存された名前の更新を待たない）。
+TALENT_CHIP_DEFS = [
+    ('target', '対象属性追加', [
+        (33, '赤い敵(推定)'), (34, '浮いてる敵(推定)'), (35, '黒い敵'), (36, 'メタルな敵'),
+        (37, '天使'), (38, 'エイリアン'), (39, 'ゾンビ'), (40, '古代種'), (41, '白い敵'), (57, '悪魔'),
+    ]),
+    ('stat', '基礎ステータス・コスト・再生産など', [
+        (32, '基本体力アップ'), (31, '基本攻撃力アップ'), (71, '体力アップ＋'),
+        (61, '攻撃間隔短縮'), (25, '生産コスト割引'), (26, '再生産短縮'),
+        (72, '再生産時間減少（偶数番目）'), (27, '移動速度アップ'), (73, 'ニャンコンボ追加'),
+    ]),
+]
+
+
+def build_talent_chip_groups(chars):
+    """データに実在する本能だけを、グループごとのチップ一覧にする。"""
+    present = set()
     for c in chars:
         for fk in ('form1', 'form2', 'form3', 'form4'):
             f = c.get(fk)
             if f and f.get('talents'):
                 for s in f['talents'].get('slots', []):
-                    seen[s['id']] = s.get('name') or f"本能ID{s['id']}"
-    return sorted(seen.items())
+                    present.add(s['id'])
+    groups = []
+    for key, title, items in TALENT_CHIP_DEFS:
+        chips = [(i, n) for i, n in items if i in present]
+        if chips:
+            groups.append((key, title, chips))
+    return groups
 
 
 # --- 特性の判定に使う状態（本能・超本能の扱い） -------------------------------
@@ -535,7 +559,12 @@ def analyze_with_basis(f, basis):
 
 
 def talent_stat_ids(f, basis):
-    """basis に応じた範囲（本能のみ/超本能のみ/両方）で持つ、ステータス系本能の能力ID集合"""
+    """選んだ「特性の判定に使う状態」に応じた範囲で、そのキャラが持つ本能スロットの能力ID集合。
+      本能解放後 / 本能で新たに得る特性のみ : 本能スロットだけ
+      超本能で新たに得る特性のみ           : 超本能スロットだけ
+      初期状態 / 超本能まで解放 / 本能・超本能で新たに得る : 本能・超本能の両方
+    ※ 同じ能力でも、キャラによって本能側にも超本能側にもあるため、
+      両方を対象にする状態（初期・超本能まで・両方）を選べば、どちらの持ち方のキャラも漏れない。"""
     t = f.get('talents')
     if not t:
         return set()
@@ -667,7 +696,8 @@ def to_float(v):
 
 
 all_characters = load_data()
-TALENT_ID_LIST = build_talent_id_list(all_characters)
+TALENT_CHIP_GROUPS = build_talent_chip_groups(all_characters)
+TALENT_CHIP_IDS = [i for _k, _t, chips in TALENT_CHIP_GROUPS for i, _n in chips]
 HAS_RARITY_DATA = any(c.get('rarity') for c in all_characters)
 
 
@@ -703,7 +733,7 @@ def zukan():
     selected_effects = [k for k, _l, _p, _r in EFFECT_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_immunities = [k for k, _l, _t, _m in IMMUNITY_KEYWORDS if args.get(f'kw_{k}') == '1']
     selected_resists = [k for k, _l, _t in RESIST_KEYWORDS if args.get(f'kw_{k}') == '1']
-    selected_tids = [i for i, _n in TALENT_ID_LIST if args.get(f'kw_tid_{i}') == '1']
+    selected_tids = [i for i in TALENT_CHIP_IDS if args.get(f'kw_tid_{i}') == '1']
 
     results = []
     for char in all_characters:
@@ -841,7 +871,7 @@ def zukan():
         immunity_keywords=IMMUNITY_KEYWORDS,
         resist_keywords=RESIST_KEYWORDS,
         resist_labels={kid: label for kid, label, _t in RESIST_KEYWORDS},
-        talent_id_list=TALENT_ID_LIST,
+        talent_chip_groups=TALENT_CHIP_GROUPS,
         selected_resists=selected_resists,
         selected_tids=selected_tids,
         ability_basis_options=ABILITY_BASIS_OPTIONS,

@@ -445,16 +445,20 @@
         {% endfor %}
       </div>
 
-      <h2 style="margin-top:16px;">持っている本能の種類</h2>
-      <div class="f-note">選んだ種類をすべて持つキャラに絞り込みます（「特性の判定に使う状態」で本能／超本能の範囲を切り替え）。</div>
+      <h2 style="margin-top:16px;">本能で得られる特性（対象属性追加・基礎ステータス強化）</h2>
+      <div class="f-note">波動・めっぽう強い・無効などの「特性」は、上の「特性の判定に使う状態」と、属性・特殊効果・耐性・無効の欄で絞り込めます。ここには、それらで表せない本能だけを並べています（選んだものをすべて持つキャラに絞り込みます）。</div>
+      <div class="f-note">対象範囲は「特性の判定に使う状態」に従います。<b>初期状態・超本能解放後・本能と超本能で新たに得る</b>を選ぶと、本能・超本能のどちらにあるキャラも対象です。「本能解放後」「本能で新たに得る」は本能のみ、「超本能で新たに得る」は超本能のみが対象です。</div>
+      {% for gkey, gtitle, chips in talent_chip_groups %}
+      <div class="f-title" style="margin-top:6px;">{{ gtitle }}</div>
       <div class="kw-grid">
-        {% for tid, tname in talent_id_list %}
+        {% for tid, tname in chips %}
         <label class="kw-chip">
           <input type="checkbox" name="kw_tid_{{ tid }}" value="1" {{ 'checked' if tid in selected_tids }}>
           {{ tname }}
         </label>
         {% endfor %}
       </div>
+      {% endfor %}
 
       <input type="hidden" name="sort" value="{{ sort_key }}">
       <input type="hidden" name="dir" value="{{ sort_dir }}">

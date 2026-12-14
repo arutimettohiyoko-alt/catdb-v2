@@ -19951,7 +19951,7 @@
                     {
                         "slot": "I",
                         "id": 71,
-                        "name": "体力アップ＋（超本能）",
+                        "name": "体力アップ＋",
                         "super": true,
                         "max": 5,
                         "max_level": 5,
@@ -21313,7 +21313,7 @@
                     {
                         "slot": "H",
                         "id": 71,
-                        "name": "体力アップ＋（超本能）",
+                        "name": "体力アップ＋",
                         "super": true,
                         "max": 10,
                         "max_level": 10,
@@ -55517,7 +55517,7 @@
                     {
                         "slot": "H",
                         "id": 71,
-                        "name": "体力アップ＋（超本能）",
+                        "name": "体力アップ＋",
                         "super": true,
                         "max": 5,
                         "max_level": 5,
