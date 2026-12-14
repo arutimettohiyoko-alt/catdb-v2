@@ -1054,7 +1054,6 @@ function renderAllAbilities() {
   const p = getPanel(activeDetailId);
   if (!p) { area.innerHTML = ''; return; }
   const eff = currentTalentEffects();
-  const stageName = { base: '初期状態', normal: '本能解放後', full: '超本能解放後' }[eff.textStage];
   const st = p.stages[eff.textStage], base = p.stages.base, normal = p.stages.normal;
 
   const hp0 = readStat(activeDetailId, 'hp'), atk0 = readStat(activeDetailId, 'atk'), dps0 = readStat(activeDetailId, 'dps');
@@ -1080,12 +1079,12 @@ function renderAllAbilities() {
     return Number(v).toLocaleString(undefined, { maximumFractionDigits: d || 0 });
   };
   let h = '<div class="trait-section allab"><h3>全能力（本能・超本能の解放に連動）</h3>';
-  h += '<div class="allab-stage">特性の表示段階: <b>' + stageName + '</b>（特性の文言は最大Lv時の表記）</div>';
-  h += '<table class="allab-table"><thead><tr><th>項目</th><th>初期</th><th>現在</th></tr></thead><tbody>';
+  h += '<table class="allab-table"><tbody>';
   rows.forEach(function(r) {
     if (r[1] === null && r[2] === null) return;
     const changed = r[1] !== null && r[2] !== null && Math.abs(r[1] - r[2]) > 1e-9;
-    h += '<tr><td>' + r[0] + '</td><td>' + fmt(r[1], r[3]) + '</td><td class="' + (changed ? 'is-boosted' : '') + '">' + fmt(r[2], r[3]) + '</td></tr>';
+    const val = changed ? fmt(r[1], r[3]) + ' → <b>' + fmt(r[2], r[3]) + '</b>' : fmt(r[2] !== null ? r[2] : r[1], r[3]);
+    h += '<tr><td>' + r[0] + '</td><td class="' + (changed ? 'is-boosted' : '') + '">' + val + '</td></tr>';
   });
   h += '</tbody></table>';
   if (eff.timingApprox) h += '<div class="allab-note">※ この形態は攻撃頻度の内訳が使えないため、攻撃発生を除いた部分を短縮して近似しています。</div>';
@@ -1105,24 +1104,6 @@ function renderAllAbilities() {
   };
   h += lines('特性', 'abilities');
   h += lines('耐性', 'resist');
-  if (st.attrs.length > 0) {
-    h += '<div class="allab-sub">対応属性</div><div class="allab-tags">';
-    st.attrs.forEach(function(a) {
-      const isNew = base.attrs.indexOf(a) < 0;
-      h += '<span class="tag' + (isNew ? ' tag-talent' : '') + '">' + escHtml(a) + '</span> ';
-    });
-    h += '</div>';
-  }
-  const on = p.slots.map(function(s, i) { return { s: s, i: i }; }).filter(function(x) { return talentState[x.i] && talentState[x.i].on; });
-  if (on.length > 0) {
-    h += '<div class="allab-sub">解放中の本能の効果（Lv反映）</div><ul class="allab-list">';
-    on.forEach(function(x) {
-      const lvTxt = x.s.maxLv > 1 ? ' Lv' + talentState[x.i].lv : '';
-      h += '<li>' + (x.s.super ? '<span class="tag tag-talent tag-super">超本能</span> ' : '<span class="tag tag-talent">本能</span> ') +
-           escHtml(x.s.name + lvTxt) + '：' + escHtml(talentDescText(x.s, talentState[x.i].lv)) + '</li>';
-    });
-    h += '</ul>';
-  }
   area.innerHTML = h + '</div>';
 }
 
@@ -1159,10 +1140,10 @@ function showDetail(id, event) {
   }
 
   html += '<div id="detailStatsArea"></div>';
-  html += '<div id="talentArea"></div>';
   html += '<div id="specialTraitArea"></div>';
   html += '<div id="evTraitArea"></div>';
   html += '<div id="allAbilityArea"></div>';
+  html += '<div id="talentArea"></div>';
 
   document.getElementById('detailContent').innerHTML = html;
   talentState = {};
