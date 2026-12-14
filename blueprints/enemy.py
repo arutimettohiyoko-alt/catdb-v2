@@ -40,8 +40,8 @@ EFFECT_KEYWORDS = [
     ("mini_wave", "小波動", "小波動", False),
     ("surge", "烈波", r'^(?!倒されたら).*Lv\d+(?<!小)烈波(?!反射)', True),
     ("mini_surge", "小烈波", "小烈波", False),
-    ("surge_reflect", "烈波反射", "烈波反射", False),
-    ("surge_on_death", "倒されたら烈波", r'倒されたら.*烈波', True),
+    ("surge_reflect", "烈波反射", r'烈波反射|烈波カウンター', True),
+    ("surge_on_death", "倒されたら烈波", r'倒されたら.*烈波|デス烈波', True),
     ("blast", "爆波", "爆波", False),
 
     ("knockback", "ふっとばす", "ふっとばす", False),
@@ -55,7 +55,7 @@ EFFECT_KEYWORDS = [
     ("barrier", "バリア", "バリア", False),
     ("warp", "ワープ", "ワープ", False),
     ("poison", "毒撃", "毒撃", False),
-    ("curse", "古代の呪い", "古代の呪い", False),
+    ("curse", "古代の呪い", r'古代の呪い|呪う', True),   # 旧サイト「古代の呪い（…）」・新サイト「呪う（特性封印…）」の両方
 
     ("devil_shield", "悪魔シールド", "悪魔シールド", False),
     ("delay_production", "再生産遅延", r'再生産.*遅延', True),

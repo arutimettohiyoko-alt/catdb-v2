@@ -97,6 +97,18 @@ def _convert_line(line, enemy):
     # 「全敵（… 除く）」 -> 旧形式「全ての敵（… 除く）」
     line = re.sub(r"全敵\s*（\s*([^）]*?)\s*）", r"全ての敵（\1）", line)
 
+    # 新サイト「50％の確率でLv1デス烈波（…）」 -> 旧形式「倒されたら50％の確率でLv1烈波（…）」（敵の撃破時烈波）
+    line = re.sub(r"^(\d+％の確率でLv\d+)デス烈波", r"倒されたら\1烈波", line)
+    # 敵の「烈波カウンター」 -> 旧形式「烈波反射（…）」
+    if enemy and line == "烈波カウンター":
+        line = "烈波反射（被烈波で同Lv・射程の烈波を放つ）"
+
+    # 「全ての敵（白 魔 使 除外）」「（メ 魔 使 除外）」 -> 旧形式「（白 魔 使 除く）」「（メタル 魔 使 除く）」
+    def all_enemies(m):
+        toks = [{"メ": "メタル"}.get(t, t) for t in m.group(1).split()]
+        return "全ての敵（" + " ".join(toks) + " 除く）"
+    line = re.sub(r"全ての敵（([^）]*?)\s*除外）", all_enemies, line)
+
     # 「対 複数属性（赤 黒）」 -> 「対 赤い敵 黒い敵」
     def multi(m):
         return "対 " + " ".join(ABBR.get(t, t) for t in m.group(1).split())

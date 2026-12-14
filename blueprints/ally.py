@@ -29,6 +29,7 @@ ATTR_IDS = [k for k, _l, _t in ATTRIBUTE_KEYWORDS]
 FULL_TARGET_EXCLUDE_MAP = {
     "白": "white",
     "メタル": "metal",
+    "メ": "metal",          # 新サイトでは「メタル」が「メ」に略される
     "浮": "floating",
     "黒": "black",
     "赤": "red",
@@ -47,7 +48,7 @@ EFFECT_KEYWORDS = [
     ("super_tough", "超打たれ強い", "超打たれ強い", False),
     ("strong", "めっぽう強い", "めっぽう強い", False),
     ("crit_heavy", "渾身の一撃", "渾身の一撃", False),
-    ("crit", "クリティカル", r'クリティカル(?!.*除く)', True),
+    ("crit", "クリティカル", r'クリティカル(?!.*除[く外])', True),
     ("barrier_break_enemy", "バリアブレイク", "バリアブレイク", False),
     ("shield_break", "悪魔シールド貫通", "シールド貫通", False),
     ("wave", "波動", r'(?<!小)波動(?!ストッパー)', True),
@@ -77,7 +78,7 @@ EFFECT_KEYWORDS = [
     ("money", "お金x2", "お金x2", False),
     ("vs_castle", "対お城", "敵城", False),
     ("self_metal", "メタル化", r'^メタル(?:（被ダメージ|\s*$)', True),   # 旧サイト「メタル（被ダメージ1…）」・新サイト「メタル」の両方
-    ("curse", "呪い", "呪い", False),
+    ("curse", "呪い", r'呪う|(?<!古代の)呪い', True),   # 旧サイト「呪い」・新サイト「呪う（特性封印…）」の両方
 ]
 
 # --- 耐性・無効（自分が受ける／防ぐ効果） --------------------------------
@@ -95,7 +96,7 @@ IMMUNITY_KEYWORDS = [
     ("imm_warp", "ワープ無効", "ワープ", "pair"),
     ("imm_curse", "古代の呪い無効", "古代の呪い", "pair"),
     ("imm_poison", "毒撃無効", "毒撃", "pair"),
-    ("imm_atknull", "攻撃無効", "攻撃無効", "text"),
+    ("imm_atknull", "攻撃無効", r'攻撃(?:を)?無効', "text"),   # 旧「60F攻撃無効」・新「攻撃を無効化（72F…）」
 ]
 
 PAIR_IMMUNITY_TOKEN_MAP = {text: kid for kid, _label, text, mode in IMMUNITY_KEYWORDS if mode == 'pair'}
@@ -223,7 +224,7 @@ SORT_FIELDS = {
     'cost': 'cost', 'recharge': 'recharge_sec',
 }
 
-FULL_TARGET_RE = re.compile(r'全ての敵（([^）]*)除く）')
+FULL_TARGET_RE = re.compile(r'全ての敵（([^）]*)除[く外]）')   # 旧サイト「除く」・新サイト「除外」
 
 # --- 特性によるステータス上昇（詳細パネルのオン/オフ機能で使用） ------------
 # GROUP_A（赤黒天使エイリアンゾンビメタル浮いてる敵）と
@@ -477,7 +478,7 @@ def analyze_form_abilities(form_dict):
         # 単独テキストで判定する耐性系（波動ストッパー／攻撃無効）
         matched_text_immunity = False
         for kid, text in TEXT_IMMUNITY_ITEMS:
-            if text in ab:
+            if re.search(text, ab):
                 immunity_tags.add(kid)
                 if kid == 'imm_stopper':
                     matched_text_immunity = True  # 波動ストッパーは特性欄からも除外
