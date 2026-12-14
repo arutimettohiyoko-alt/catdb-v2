@@ -850,6 +850,16 @@ def zukan():
         pm = build_panel(r.get('_form'))
         if pm:
             panel_map[str(r['id'])] = pm
+    # 本能を持たないキャラも「全特性」を表示できるよう、特性・耐性のテキストを渡す
+    ability_map = {}
+    for r in page_results:
+        if str(r['id']) in panel_map:
+            continue
+        f = r.get('_form') or {}
+        ab, rs = _join_pairs(f.get('abilities', [])), list(f.get('resist', []))
+        if ab or rs:
+            ability_map[str(r['id'])] = {'abilities': ab, 'resist': rs}
+    ability_json = json.dumps(ability_map, ensure_ascii=False)
     panel_json = json.dumps(panel_map, ensure_ascii=False)
     special_traits_json = json.dumps(special_traits_map, ensure_ascii=False)
 
@@ -887,6 +897,7 @@ def zukan():
         growth_rules_json=json.dumps(GROWTH_RULES, ensure_ascii=False),
         special_traits_json=special_traits_json,
         panel_json=panel_json,
+        ability_json=ability_json,
         ev_traits_json=ev_traits_json,
         args=args,
         q=q, collabo=collabo, target=target, rarity=rarity, form_choice=form_choice,

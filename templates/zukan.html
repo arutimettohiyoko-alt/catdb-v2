@@ -711,6 +711,7 @@ document.addEventListener('DOMContentLoaded', initLevelControls);
 <script>
 const SPECIAL_TRAITS = {{ special_traits_json|safe }};
 const EV_TRAITS = {{ ev_traits_json|safe }};
+const ABILITY_LIST = {{ ability_json|safe }};   // 本能を持たないキャラの全特性表示用（特性・耐性のテキスト）
 const PANEL_DATA = {{ panel_json|safe }};   // 本能を持つキャラの下部パネル用データ（一覧の表示状態に依存しない）
 let talentState = {};   // スロット番号 -> {on: bool, lv: number}
 let activeDetailId = null;
@@ -1058,7 +1059,17 @@ function renderAllAbilities() {
   const area = document.getElementById('allAbilityArea');
   if (!area) return;
   const p = getPanel(activeDetailId);
-  if (!p) { area.innerHTML = ''; return; }
+  if (!p) {                                     // 本能なしのキャラ: 初期状態の特性・耐性をそのまま表示
+    const al = ABILITY_LIST[String(activeDetailId)];
+    if (!al) { area.innerHTML = ''; return; }
+    const ul = function(title, arr) {
+      if (!arr || arr.length === 0) return '';
+      return '<div class="allab-sub">' + title + '</div><ul class="allab-list">' +
+             arr.map(function(l) { return '<li>' + escHtml(l) + '</li>'; }).join('') + '</ul>';
+    };
+    area.innerHTML = '<div class="trait-section allab"><h3>全特性</h3>' + ul('特性', al.abilities) + ul('耐性', al.resist) + '</div>';
+    return;
+  }
   const eff = currentTalentEffects();
   const st = p.stages[eff.textStage], base = p.stages.base, normal = p.stages.normal;
 
